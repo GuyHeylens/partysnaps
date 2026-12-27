@@ -30,3 +30,5 @@ Laat sleutels die je niet gebruikt weg: een lege waarde overschrijft de lokale i
 3. `deploy/Caddyfile.snippet` toevoegen aan de gedeelde Caddyfile.
 
 De tabellen worden bij het opstarten aangemaakt of bijgewerkt.
+
+`deploy/fotos-backup.sh` kopieert elke nacht de nieuwe foto's naar een tweede bucket. In de kopie wordt nooit iets gewist: moet een foto echt weg, wis ze dan ook daar.
