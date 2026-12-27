@@ -3,7 +3,6 @@
 Blazor Server (.NET 10) met PostgreSQL, foto's op Hetzner Object Storage en betalingen via Mollie.
 
 - `app/` de website
-- `migrate/` eenmalige overzetting vanuit Supabase
 
 ## Lokaal starten
 
@@ -31,28 +30,3 @@ Laat sleutels die je niet gebruikt weg: een lege waarde overschrijft de lokale i
 3. `deploy/Caddyfile.snippet` toevoegen aan de gedeelde Caddyfile.
 
 De tabellen worden bij het opstarten aangemaakt of bijgewerkt.
-
-## Overzetten vanuit Supabase
-
-De tool leest enkel uit Supabase en stopt als de fotomap publiek leesbaar is. Gebruikers houden hun wachtwoord.
-
-De tool draait op je eigen pc, niet op de server. Rechtsklik op `PartySnaps.Migrate` > Manage User Secrets en plak:
-
-```json
-{
-  "Supabase:Url": "https://<project>.supabase.co",
-  "Supabase:ConnectionString": "Host=<session pooler>;Port=5432;Database=postgres;Username=postgres.<project>;Password=...;SSL Mode=Require",
-  "Supabase:ServiceRoleKey": "sb_secret_...",
-  "ConnectionStrings:DefaultConnection": "Host=localhost;Port=5436;Database=partysnaps;Username=partysnaps;Password=devpassword",
-  "Storage:S3:BucketName": "<bucket>",
-  "Storage:S3:AccessKeyId": "...",
-  "Storage:S3:SecretAccessKey": "..."
-}
-```
-
-1. **Proefronde:** start `PartySnaps.Migrate`. De foto's gaan naar de echte S3, de gegevens naar de lokale database.
-2. **Aantallen vergelijken:** `sql/03-controle-nieuw.sql` in pgAdmin en `sql/04-controle-supabase.sql` in de SQL Editor van Supabase geven dezelfde rijen.
-3. **Bekijken:** zet dezelfde drie `Storage:S3`-regels ook in de secrets van `PartySnaps.Web`, samen met `"Storage:S3:ServiceUrl": "https://nbg1.your-objectstorage.com"` en `"Storage:S3:Region": "nbg1"`. Uploads op de lokale site komen dan wel in de echte opslag.
-4. **Livegang:** zet `ConnectionStrings:DefaultConnection` op de database van de server en start de tool opnieuw. Foto's die al op S3 staan, worden niet opnieuw gekopieerd.
-
-De tool kan herhaald worden zolang de oude site nog draait. **Niet meer na de livegang**: ze zet feestgegevens terug naar die van Supabase.
