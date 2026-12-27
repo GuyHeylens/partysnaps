@@ -10,7 +10,7 @@ services:
     volumes:
       - dataprotection_keys:/keys
     ports:
-      - "127.0.0.1:5062:8080"
+      - "127.0.0.1:5063:8080"
 
 volumes:
   dataprotection_keys:
