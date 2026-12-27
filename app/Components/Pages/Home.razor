@@ -1,0 +1,81 @@
+@page "/"
+
+<PageTitle>PartySnaps</PageTitle>
+<HeadContent><meta name="description" content="@T["hero.subtitle"]" /></HeadContent>
+
+<section class="py-16">
+    <div class="container relative flex min-h-[60vh] flex-col items-center justify-center gap-12 overflow-hidden rounded-2xl bg-cover bg-center px-4 text-center"
+         style="background-image: linear-gradient(#ffffffbf, #ffffffbf), url('/images/PartySnapsHero.jpg')">
+        <h1 class="text-4xl font-bold md:text-6xl">@T["hero.title"]</h1>
+        <p class="max-w-2xl text-2xl md:text-3xl">@T["hero.subtitle"]</p>
+    </div>
+</section>
+
+<section id="how-it-works" class="bg-white py-16">
+    <div class="container px-4">
+        <h2 class="mb-12 text-center text-3xl font-bold">@T["howItWorks.title"]</h2>
+        <div class="grid gap-8 md:grid-cols-3">
+            @foreach (var (step, icon) in new[] { ("step1", "users"), ("step2", "calendar"), ("step3", "upload") })
+            {
+                <div class="card p-6">
+                    <div class="icon-circle"><Icon Name="@icon" /></div>
+                    <h3 class="card-title mb-4">@T[$"howItWorks.{step}.title"]</h3>
+                    <p class="text-gray-600">@T[$"howItWorks.{step}.description"]</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section id="pricing" class="bg-gray-50 py-16">
+    <div class="container px-4">
+        <h2 class="mb-4 text-center text-3xl font-bold">@T["pricing.title"]</h2>
+        <p class="mb-12 text-center text-xl text-gray-600">@T["pricing.subtitle"]</p>
+        <div class="grid gap-8 md:grid-cols-3">
+            @foreach (var name in Package.All.Select(p => p.Name))
+            {
+                var popular = name == "premium";
+                <div class="card flex flex-col p-6 @(popular ? "border-2" : "")">
+                    @if (popular)
+                    {
+                        <div class="mb-2 w-fit rounded-full bg-pink px-3 py-1 text-xs font-semibold">@T["pricing.premium.popular"]</div>
+                    }
+                    <h3 class="card-title">@T[$"pricing.{name}.title"]</h3>
+                    <p class="hint">@T[$"pricing.{name}.description"]</p>
+                    <p class="my-4"><span class="text-4xl font-bold">@T[$"pricing.{name}.price"]</span> <span class="text-gray-600">@T[$"pricing.{name}.period"]</span></p>
+                    <ul class="mb-6 flex-1 space-y-2">
+                        @foreach (var feature in T.List($"pricing.{name}.features"))
+                        {
+                            <li>✓ @feature</li>
+                        }
+                    </ul>
+                    <a href="/create-party" class="btn self-start @(popular ? "btn-pink" : "")">@T[$"pricing.{name}.cta"]</a>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section id="features" class="bg-white py-16">
+    <div class="container px-4">
+        <h2 class="mb-12 text-center text-3xl font-bold">@T["features.title"]</h2>
+        <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            @foreach (var (feature, icon) in new[] { ("easySetup", "gift"), ("simpleUploads", "upload"), ("gallery", "camera"), ("photoGallery", "images"), ("slideshow", "monitor-play") })
+            {
+                <div class="flex items-start gap-4">
+                    <div class="rounded-lg bg-pink p-3"><Icon Name="@icon" /></div>
+                    <div>
+                        <h3 class="mb-2 text-xl font-semibold">@T[$"features.{feature}.title"]</h3>
+                        <p class="text-gray-600">@T[$"features.{feature}.description"]</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="bg-white px-4 py-16 text-center">
+    <h2 class="mb-4 text-3xl font-bold">@T["partyCreation.title"]</h2>
+    <p class="mb-8 text-xl text-gray-600">@T["partyCreation.subtitle"]</p>
+    <a href="/create-party" class="btn px-8 py-3">@T["dashboard.createParty"]</a>
+</section>

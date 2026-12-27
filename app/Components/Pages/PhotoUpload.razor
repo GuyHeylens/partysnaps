@@ -1,0 +1,55 @@
+@page "/photo-upload/{Slug}"
+@layout GuestLayout
+@inject PartyService Parties
+
+<PageTitle>@T["photoUpload.title"]</PageTitle>
+<HeadContent><meta name="robots" content="noindex" /></HeadContent>
+
+@if (party is null)
+{
+    <GuestMessage Title="@T["errors.title"]" Message="@T["guestGallery.notFound"]" />
+}
+else if (!PartyService.UploadOpen(party))
+{
+    <GuestMessage Title="@T["qrDisplay.partyDatePassedTitle"]" Message="@T["qrDisplay.partyDatePassedSubTitle"]" />
+}
+else
+{
+    <main class="card mx-auto w-full max-w-md p-6 shadow-lg">
+        <img src="images/PartySnapsLogo_400.png" alt="PartySnaps" class="mx-auto w-40" />
+        <h1 class="mt-2 mb-6 text-center text-xl font-bold">@T["photoUpload.title"]</h1>
+
+        <div id="upload" data-url="/api/parties/@party.Slug/photos" data-max="@Endpoints.MaxPhotoBytes"
+             data-too-large="@T["photoUpload.tooLarge"]" data-bad-type="@T["photoUpload.badType"]"
+             data-full="@T["photoUpload.full"]" data-closed="@T["qrDisplay.partyDatePassedSubTitle"]" data-error="@T["photoUpload.error"]">
+            <label class="flex cursor-pointer flex-col items-center rounded-lg border-2 border-dashed border-gray-300 p-6 text-center transition-colors hover:border-primary/50 has-focus-visible:border-primary data-active:border-primary data-active:bg-primary/5">
+                <span class="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10"><Icon Name="image-plus" /></span>
+                <span class="mb-1 text-sm font-medium">@T["photoUpload.description"]</span>
+                <span class="text-xs text-gray-500">@T["photoUpload.filetypes"]</span>
+                @* Expliciete types: een iPhone zet HEIC dan zelf om naar JPG *@
+                <input type="file" multiple accept="image/jpeg,image/png,image/gif,image/webp" class="sr-only" />
+            </label>
+
+            <div data-part="progress" class="mt-4" hidden>
+                <div class="mb-1 flex justify-between text-xs"><span>@T["photoUpload.uploading"]</span><span data-part="percent"></span></div>
+                <progress class="h-2 w-full overflow-hidden rounded-full [&::-moz-progress-bar]:bg-primary [&::-webkit-progress-bar]:bg-muted [&::-webkit-progress-value]:bg-primary" max="100"></progress>
+            </div>
+            <div data-part="done" class="flex flex-col items-center py-8 text-center" role="status" hidden>
+                <span class="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100 text-green-600"><Icon Name="check" Class="h-8 w-8" /></span>
+                <p class="text-lg font-medium">@T["photoUpload.complete"]</p>
+                <p class="mt-2 text-sm text-gray-500">@T["photoUpload.thankYou"]</p>
+            </div>
+            <div data-part="errors" class="mt-4 text-sm text-destructive" role="alert" hidden>
+                <p>@T["photoUpload.failed"]</p>
+                <ul class="list-disc pl-5 break-words"></ul>
+            </div>
+        </div>
+    </main>
+}
+
+@code {
+    [Parameter] public string Slug { get; set; } = "";
+    Party? party;
+
+    protected override async Task OnInitializedAsync() => party = await Parties.FindBySlugAsync(Slug);
+}

@@ -1,0 +1,21 @@
+services:
+  partysnaps:
+    image: ghcr.io/guyheylens/partysnaps:latest
+    container_name: partysnaps
+    restart: unless-stopped
+    networks: [shared-db]
+    env_file: .env
+    environment:
+      - DataProtection__KeyPath=/keys
+    volumes:
+      - dataprotection_keys:/keys
+    ports:
+      - "127.0.0.1:5062:8080"
+
+volumes:
+  dataprotection_keys:
+
+networks:
+  # Netwerk van shared-postgres; bestaat al op de server
+  shared-db:
+    external: true

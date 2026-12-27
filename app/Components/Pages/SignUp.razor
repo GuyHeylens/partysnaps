@@ -1,0 +1,59 @@
+@page "/sign-up"
+@using System.Net.Mail
+@inject UserManager<AppUser> Users
+@inject SignInManager<AppUser> SignIn
+@inject NavigationManager Nav
+
+<AuthCard Title="@T["auth.signup.title"]" Description="@T["auth.signup.description"]">
+    <EditForm Model="Form" FormName="signup" OnSubmit="Submit" class="space-y-6">
+        <div>
+            <label class="label" for="email">@T["auth.signup.email"]</label>
+            <InputText id="email" type="email" class="input" autocomplete="username" maxlength="256" required @bind-Value="Form.Email" />
+        </div>
+        <div>
+            <label class="label" for="password">@T["auth.signup.password"]</label>
+            <InputText id="password" type="password" class="input" autocomplete="new-password" minlength="8" required @bind-Value="Form.Password" />
+        </div>
+        <div>
+            <label class="label" for="repeat">@T["auth.signup.repeatPassword"]</label>
+            <InputText id="repeat" type="password" class="input" autocomplete="new-password" minlength="8" required @bind-Value="Form.Repeat" />
+        </div>
+        @if (error is not null) { <p class="error" role="alert">@T[error]</p> }
+        <button class="btn w-full">@T["auth.signup.submit"]</button>
+    </EditForm>
+    <p class="mt-4 text-center text-sm">@T["auth.signup.alreadyHaveAnAccount"] <a href="/login" class="underline underline-offset-4">@T["auth.login.title"]</a></p>
+</AuthCard>
+
+@code {
+    [SupplyParameterFromForm] Input Form { get; set; } = null!;
+    [SupplyParameterFromQuery] string? ReturnUrl { get; set; }
+    string? error;
+
+    protected override void OnInitialized() => Form ??= new();
+
+    async Task Submit()
+    {
+        var email = Form.Email?.Trim() ?? "";
+        if (!MailAddress.TryCreate(email, out _)) { error = "errors.emailInvalid"; return; }
+        if (Form.Password != Form.Repeat) { error = "errors.passwordMismatch"; return; }
+
+        var user = new AppUser { UserName = email, Email = email };
+        var result = await Users.CreateAsync(user, Form.Password ?? "");
+        if (result.Succeeded)
+        {
+            await SignIn.SignInAsync(user, isPersistent: true);
+            Nav.NavigateTo(Endpoints.LocalPath(ReturnUrl, "/userdashboard"));
+            return;
+        }
+        var codes = result.Errors.Select(e => e.Code).ToHashSet();
+        error = codes.Overlaps(["DuplicateUserName", "DuplicateEmail"]) ? "errors.emailTaken"
+            : codes.Contains("PasswordTooShort") ? "errors.passwordLength" : "errors.emailInvalid";
+    }
+
+    class Input
+    {
+        public string? Email { get; set; }
+        public string? Password { get; set; }
+        public string? Repeat { get; set; }
+    }
+}

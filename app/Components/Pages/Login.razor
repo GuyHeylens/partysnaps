@@ -1,0 +1,45 @@
+@page "/login"
+@inject SignInManager<AppUser> SignIn
+@inject NavigationManager Nav
+
+<AuthCard Title="@T["auth.login.title"]" Description="@T["auth.login.description"]">
+    <EditForm Model="Form" FormName="login" OnSubmit="Submit" class="space-y-6">
+        <div>
+            <label class="label" for="email">@T["auth.login.email"]</label>
+            <InputText id="email" type="email" class="input" autocomplete="username" required @bind-Value="Form.Email" />
+        </div>
+        <div>
+            <div class="flex justify-between">
+                <label class="label" for="password">@T["auth.login.password"]</label>
+                <a href="/forgot-password" class="text-sm hover:underline">@T["auth.login.forgotPassword"]</a>
+            </div>
+            <InputText id="password" type="password" class="input" autocomplete="current-password" required @bind-Value="Form.Password" />
+        </div>
+        @if (error is not null) { <p class="error" role="alert">@T[error]</p> }
+        <button class="btn w-full">@T["auth.login.submit"]</button>
+    </EditForm>
+    <p class="mt-4 text-center text-sm">@T["auth.login.noAccountYet"] <a href="/sign-up@(ReturnQuery)" class="underline underline-offset-4">@T["auth.signup.title"]</a></p>
+</AuthCard>
+
+@code {
+    [SupplyParameterFromForm] Input Form { get; set; } = null!;
+    [SupplyParameterFromQuery] string? ReturnUrl { get; set; }
+    string? error;
+
+    string ReturnQuery => ReturnUrl is null ? "" : $"?ReturnUrl={Uri.EscapeDataString(ReturnUrl)}";
+
+    protected override void OnInitialized() => Form ??= new();
+
+    async Task Submit()
+    {
+        var result = await SignIn.PasswordSignInAsync(Form.Email?.Trim() ?? "", Form.Password ?? "", isPersistent: true, lockoutOnFailure: true);
+        if (result.Succeeded) Nav.NavigateTo(Endpoints.LocalPath(ReturnUrl, "/userdashboard"));
+        else error = result.IsLockedOut ? "errors.lockedOut" : "errors.invalidLogin";
+    }
+
+    class Input
+    {
+        public string? Email { get; set; }
+        public string? Password { get; set; }
+    }
+}

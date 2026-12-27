@@ -1,0 +1,7 @@
+.git
+.github
+*.md
+.env
+**/bin
+**/obj
+**/node_modules

@@ -1,0 +1,36 @@
+@page "/photo-slideshow/{Slug}"
+@layout GuestLayout
+@inject PartyService Parties
+
+<PageTitle>@(party?.Name ?? "PartySnaps")</PageTitle>
+<HeadContent><meta name="robots" content="noindex" /></HeadContent>
+
+@if (party is null)
+{
+    <GuestMessage Title="@T["errors.title"]" Message="@T["guestGallery.notFound"]" />
+}
+else
+{
+    <main id="slideshow" data-url="/api/parties/@party.Slug/photos" class="flex min-h-screen flex-col bg-black">
+        <div class="flex flex-1 items-center justify-center">
+            <div data-part="empty" class="text-center">
+                <img src="images/PartySnapsLogo_400.png" alt="PartySnaps" class="mx-auto mb-4 w-40" />
+                <p class="text-xl text-white/60">@T["guestGallery.empty"]</p>
+                <p class="mt-2 text-sm text-white/60">@T["guestGallery.emptyHint"]</p>
+            </div>
+            <img data-part="photo" alt="" class="max-h-[85vh] max-w-full object-contain" hidden />
+        </div>
+        <div class="flex items-center justify-between p-4 text-sm text-white/70">
+            <span class="flex items-center gap-3"><img src="images/PartySnapsLogo_400.png" alt="" class="h-8" /> @party.Name</span>
+            <span data-part="counter"></span>
+        </div>
+    </main>
+}
+
+@code {
+    [Parameter] public string Slug { get; set; } = "";
+    Party? party;
+
+    protected override async Task OnInitializedAsync() =>
+        party = await Parties.FindBySlugAsync(Slug) is { GalleryPublic: true } found ? found : null;
+}

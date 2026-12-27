@@ -1,0 +1,12 @@
+@inject NavigationManager Nav
+
+<details class="relative">
+    <summary class="btn btn-outline border-transparent">@T[$"language.{T.Language}"]</summary>
+    <div class="absolute left-1/2 z-10 mt-1 -translate-x-1/2 rounded-md border bg-white p-1 text-sm shadow-md">
+        @foreach (var lang in new[] { "nl", "en", "fr", "de" })
+        {
+            <a href="/culture?lang=@lang&returnUrl=@Uri.EscapeDataString(new Uri(Nav.Uri).PathAndQuery)" lang="@lang"
+               class="block rounded px-4 py-2 hover:bg-muted @(lang == T.Language ? "bg-muted" : "")">@T[$"language.{lang}"]</a>
+        }
+    </div>
+</details>

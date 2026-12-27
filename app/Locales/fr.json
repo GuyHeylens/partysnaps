@@ -1,0 +1,392 @@
+{
+  "app": {
+    "name": "PartySnaps"
+  },
+  "nav": {
+    "features": "Fonctionnalités",
+    "pricing": "Tarifs",
+    "howItWorks": "Comment ça marche",
+    "login": "Connexion",
+    "signup": "Inscription",
+    "logout": "Déconnexion",
+    "menu": "Menu"
+  },
+  "hero": {
+    "title": "Les appareils jetables, c’est du passé !",
+    "subtitle": "Passe à mieux : tes invités scannent, prennent des photos et hop, tout est sauvegardé. Pas de pellicules, pas de stress, que des souvenirs.",
+    "getStarted": "Commencer",
+    "learnMore": "En savoir plus"
+  },
+  "howItWorks": {
+    "title": "Comment ça marche",
+    "step1": {
+      "title": "1. Créez votre événement",
+      "description": "Inscrivez-vous et renseignez les détails de votre fête. Choisissez une formule adaptée à vos besoins."
+    },
+    "step2": {
+      "title": "2. Partagez les QR codes",
+      "description": "Imprimez les QR codes générés et placez-les sur les tables de votre lieu de réception."
+    },
+    "step3": {
+      "title": "3. Collectez les photos",
+      "description": "Les invités scannent le QR code et chargent leurs photos directement dans votre galerie."
+    }
+  },
+  "pricing": {
+    "title": "Tarifs simples",
+    "subtitle": "Choisissez le forfait parfait pour votre journée spéciale",
+    "basic": {
+      "title": "Basic",
+      "description": "Pour des petites réunions",
+      "price": "10€",
+      "period": "paiement unique",
+      "features": [
+        "Jusqu'à 100 photos",
+        "QR codes",
+        "30 jours d'accès"
+      ],
+      "cta": "Choisir Basic"
+    },
+    "premium": {
+      "title": "Premium",
+      "description": "Pour des fêtes de taille moyenne",
+      "price": "25€",
+      "period": "paiement unique",
+      "popular": "LE PLUS POPULAIRE",
+      "features": [
+        "Jusqu'à 500 photos",
+        "QR code",
+        "90 jours d'accès",
+        "Galerie photo publique",
+        "Diaporama en direct"
+      ],
+      "cta": "Choisir Premium"
+    },
+    "luxury": {
+      "title": "Luxury",
+      "description": "Pour de grandes célébrations",
+      "price": "50€",
+      "period": "paiement unique",
+      "features": [
+        "Photos illimitées",
+        "QR code",
+        "1 an d'accès",
+        "Galerie photo publique",
+        "Diaporama en direct"
+      ],
+      "cta": "Choisir Luxury"
+    }
+  },
+  "features": {
+    "title": "Fonctionnalités",
+    "easySetup": {
+      "title": "Installation facile",
+      "description": "Créez votre fête en quelques minutes et commencez à collecter des souvenirs."
+    },
+    "simpleUploads": {
+      "title": "Téléchargement facile",
+      "description": "Les invités peuvent télécharger des photos en quelques clics."
+    },
+    "gallery": {
+      "title": "Belle galerie",
+      "description": "Toutes les photos organisées dans une galerie superbe et facile à parcourir."
+    },
+    "photoGallery": {
+      "title": "Galerie photo publique",
+      "description": "Partagez un lien de galerie publique avec vos invités pour que chacun puisse revivre les meilleurs moments. Disponible en Premium et Luxury."
+    },
+    "slideshow": {
+      "title": "Diaporama en direct",
+      "description": "Affichez les photos sur grand écran pendant votre fête. Les nouvelles photos apparaissent automatiquement en temps réel. Disponible en Premium et Luxury."
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Connexion",
+      "description": "Connectez-vous pour gérer votre événement",
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "submit": "Connexion",
+      "forgotPassword": "Mot de passe oublié ?",
+      "noAccountYet": "Pas encore de compte ?"
+    },
+    "signup": {
+      "title": "Créer un compte",
+      "description": "Inscrivez-vous pour créer votre événement",
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "repeatPassword": "Répéter le mot de passe",
+      "submit": "Inscription",
+      "alreadyHaveAnAccount": "Tu as déjà un compte ?",
+      "confirmAccountTitle": "Bienvenue chez PartySnaps !",
+      "confirmAccountDescription": "Ton compte a été créé et tu es connecté(e)."
+    },
+    "reset": {
+      "title": "Réinitialiser le mot de passe",
+      "description": "Saisissez votre e-mail et nous vous enverrons un lien pour réinitialiser votre mot de passe",
+      "email": "E-mail",
+      "submit": "Enregistrer",
+      "alreadyHaveAnAccount": "Déjà un compte ?",
+      "resetPassword": "Réinitialiser le mot de passe",
+      "newPassword": "Nouveau mot de passe"
+    },
+    "forgot": {
+      "title": "Mot de passe oublié",
+      "description": "Instructions pour réinitialiser le mot de passe envoyées",
+      "email": "E-mail",
+      "submit": "Enregistrer",
+      "alreadyHaveAnAccount": "Déjà un compte ?",
+      "resetPassword": "Réinitialiser le mot de passe",
+      "newPassword": "Nouveau mot de passe",
+      "checkEmail": "Vérifiez votre e-mail",
+      "content": "Si vous vous êtes inscrit avec un e-mail et un mot de passe, vous recevrez un e-mail pour réinitialiser votre mot de passe."
+    }
+  },
+  "partyCreation": {
+    "title": "Créer votre fête",
+    "subtitle": "Entrez vos informations pour commencer"
+  },
+  "footer": {
+    "description": "Immortalisez chaque moment de votre journée spéciale grâce à vos invités.",
+    "quickLinks": "Liens rapides",
+    "home": "Accueil",
+    "legal": "Mentions légales",
+    "privacyPolicy": "Politique de confidentialité",
+    "termsOfService": "Conditions d’utilisation",
+    "cookiePolicy": "Politique de cookies",
+    "contact": "Contact",
+    "copyright": "© {{year}} PartySnaps. Tous droits réservés. PartySnaps appartient à MOSP BV."
+  },
+  "partyForm": {
+    "title": "Créer votre fête",
+    "description": "Configurez votre fête et obtenez votre QR code personnalisé pour permettre à vos invités de partager leurs photos.",
+    "steps": {
+      "partyDetails": {
+        "title": "Détails de la fête",
+        "description": "Entrez les informations concernant votre fête"
+      },
+      "selectPackage": {
+        "title": "Choisissez un forfait",
+        "description": "Choisissez le forfait qui vous convient"
+      },
+      "payment": {
+        "title": "Paiement",
+        "description": "Finalisez votre paiement"
+      },
+      "qrCode": {
+        "title": "QR code",
+        "description": "Obtenez votre QR code"
+      }
+    },
+    "fields": {
+      "partyName": "Nom de la fête",
+      "partyNamePlaceHolder": "Entrez le nom de la fête",
+      "partyDate": "Date de la fête",
+      "venue": "Lieu",
+      "venuePlaceHolder": "Entrez le lieu",
+      "additionalInfo": "Informations supplémentaires (optionnel)",
+      "additionalInfoPlaceHolder": "Tout détail supplémentaire concernant votre fête",
+      "referralName": "Parrainage (optionnel)",
+      "referralNamePlaceHolder": "Qui vous a recommandé ?",
+      "discountCode": "Code de réduction (optionnel)",
+      "discountCodePlaceHolder": "Saisissez un code si vous en avez un",
+      "partyNameError": "Nom de la fête est obligatoire",
+      "partyDateError": "La date de la fête est obligatoire et doit être dans le futur",
+      "venueError": "Lieu est obligatoire",
+      "referralCode": "Code Parrainage (optionnel)",
+      "referralCodePlaceHolder": "211b0469-8b89-42b0-8e50-3b75224406af",
+      "partyslug": "Fin de l’adresse web (slug).",
+      "partySlugMissing": "Le slug doit être rempli et unique.",
+      "partySlugPlaceHolder": "mariage-jean-anne-2025-07-27",
+      "galleryPublic": "Galerie photo publique",
+      "galleryPublicDescription": "Permettre à toute personne ayant le lien de consulter la galerie photo de votre fête."
+    },
+    "packages": {
+      "basic": {
+        "title": "Basic",
+        "price": "10€",
+        "features": [
+          "QR code",
+          "100 photos téléversées",
+          "30 jours d'accès"
+        ]
+      },
+      "premium": {
+        "title": "Premium",
+        "price": "25€",
+        "features": [
+          "QR code",
+          "500 photos téléversées",
+          "90 jours d'accès",
+          "Galerie photo publique",
+          "Diaporama en direct"
+        ]
+      },
+      "luxury": {
+        "title": "Luxury",
+        "price": "50€",
+        "features": [
+          "QR code",
+          "Téléversements illimités",
+          "1 an d'accès",
+          "Galerie photo publique",
+          "Diaporama en direct"
+        ]
+      }
+    },
+    "payment": {
+      "summary": "Résumé de la commande",
+      "package": "Forfait :",
+      "total": "Total :",
+      "method": "Mode de paiement",
+      "creditCard": "Carte bancaire",
+      "paypal": "PayPal",
+      "bankTransfer": "Virement bancaire",
+      "cardNumber": "Numéro de carte",
+      "expiryDate": "Date d’expiration",
+      "cvc": "CVC",
+      "nameOnCard": "Nom sur la carte",
+      "paypalDescription": "Cliquez sur le bouton ci-dessous pour payer via PayPal.",
+      "continueWithPaypal": "Continuer avec PayPal",
+      "bankDetails": "Coordonnées bancaires",
+      "accountName": "Titulaire du compte : MOSP BV",
+      "accountNumber": "Numéro de compte : BE03731056629884",
+      "routingNumber": "Code banque : 987654321",
+      "bank": "Banque : KBC / CBC",
+      "reference": "Veuillez indiquer vos noms en référence",
+      "payconiq": "Payconiq",
+      "payconiqDescription": "When using Payconiq, also send us an email so we know the payment was done.",
+      "paid": "Payé",
+      "unpaid": "Pas encore payé",
+      "mollieDescription": "Vous serez redirigé en toute sécurité vers Mollie pour finaliser le paiement."
+    },
+    "success": {
+      "title": "Fête créée avec succès !",
+      "description": "Votre fête a été créée et votre QR code est prêt. Imprimez-le et placez-le sur les tables de votre événement.",
+      "downloadQR": "Télécharger le QR code",
+      "support": "Besoin d'aide ? Contactez notre équipe support à support@partysnaps.eu",
+      "goToDashboard": "Aller au tableau de bord"
+    },
+    "buttons": {
+      "back": "Retour",
+      "next": "Suivant",
+      "toDashboard": "Retour au tableau de bord",
+      "createParty": "Payer et créer votre fête"
+    }
+  },
+  "photoGallery": {
+    "title": "Galerie photo",
+    "search": "Rechercher par nom d’invité",
+    "tabs": {
+      "all": "Toutes les photos",
+      "liked": "Favoris"
+    },
+    "downloadAll": "Tout télécharger",
+    "noPhotos": "Aucune photo trouvée",
+    "clearFilters": "Réinitialiser les filtres",
+    "likes": "j’aime"
+  },
+  "dashboard": {
+    "party": "Détails de la fête",
+    "partyDescription": "La mise à jour de vos informations n’est pas possible.",
+    "package": "Forfait",
+    "editDetails": "Modifier les détails",
+    "tabs": {
+      "overview": "Aperçu",
+      "photos": "Photos",
+      "qrcodes": "QR codes",
+      "settings": "Paramètres"
+    },
+    "storageUsed": "Espace utilisé",
+    "totalPhotos": "Nombre total de photos",
+    "contributingGuests": "Invités ayant contribué",
+    "recentPhotos": "Photos récentes",
+    "recentPhotosDescription": "Dernières photos téléchargées par vos invités",
+    "viewAllPhotos": "Voir toutes les photos",
+    "viewMore": "Voir plus",
+    "photoGallery": "Galerie photo",
+    "photoGalleryDescription": "Toutes les photos téléchargées par vos invités",
+    "qrCodes": "QR codes",
+    "qrCodesDescription": "Téléchargez et imprimez les QR codes pour vos tables",
+    "qrCodesDownload": "Télécharger le QR code",
+    "table": "Table",
+    "download": "Télécharger",
+    "regenerateQRCodes": "Régénérer les QR codes",
+    "partyDetails": "Détails de la fête",
+    "partyDetailsDescription": "Mettre à jour les informations de votre fête",
+    "partyName": "Noms du couple",
+    "partyDate": "Date de la fête",
+    "venue": "Lieu",
+    "dangerZone": "Zone dangereuse",
+    "dangerZoneDescription": "Une fois votre fête supprimée, il n’y a pas de retour en arrière. Êtes-vous certain ?",
+    "deleteParty": "Supprimer la fête",
+    "saveChanges": "Enregistrer les modifications",
+    "editPartyDetails": "Modifier les détails de la fête",
+    "editPartyDetailsDescription": "Modifiez ici les informations de votre fête. Cliquez sur Enregistrer lorsque vous avez terminé.",
+    "loadingparty": "Chargement de la fête...",
+    "nopartyFound": "Nous n’avons pas pu trouver d’événement.",
+    "noPartyFoundCreateNew": "Pas de fête ? Créez-en une ci-dessous :",
+    "createParty": "Créer une fête",
+    "galleryUrl": "URL de la galerie photo",
+    "slideshowUrl": "URL du diaporama",
+    "copy": "Copier"
+  },
+  "qrDisplay": {
+    "title": "Scannez le QR code pour partager vos photos",
+    "description": "Imprimez cette page et placez le QR code sur les tables de votre fête pour permettre à vos invités de partager facilement leurs photos.",
+    "visit": "Ou visitez :",
+    "printButton": "Imprimer le QR code",
+    "partyDatePassedTitle": "Oups, la fête est finie !",
+    "partyDatePassedSubTitle": "Trop tard pour les photos — mais on espère que tu t’es bien amusé(e) pendant la soirée !"
+  },
+  "language": {
+    "en": "English",
+    "nl": "Nederlands",
+    "fr": "Français",
+    "de": "Deutsch"
+  },
+  "photoUpload": {
+    "title": "Télécharger des photos de la fête",
+    "description": "Glissez les photos ici ou cliquez pour les télécharger",
+    "filetypes": "JPG, PNG, GIF ou WebP jusqu'à 25 Mo chacun",
+    "button": "Télécharger des photos",
+    "thankYou": "Merci d'avoir partagé vos photos.",
+    "complete": "Téléversement terminé !",
+    "uploading": "Envoi en cours...",
+    "failed": "Ces photos n'ont pas été envoyées :",
+    "tooLarge": "plus de 25 Mo",
+    "badType": "pas un fichier JPG, PNG, GIF ou WebP",
+    "full": "Le nombre maximum de photos pour cette fête est atteint.",
+    "error": "une erreur s'est produite, veuillez réessayer"
+  },
+  "guestGallery": {
+    "notFound": "Fête introuvable.",
+    "empty": "Aucune photo pour le moment.",
+    "emptyHint": "Les nouvelles photos apparaissent automatiquement.",
+    "photos": "photos",
+    "close": "Fermer",
+    "previous": "Précédent",
+    "next": "Suivant"
+  },
+  "errors": {
+    "title": "Oups !",
+    "invalidLogin": "E-mail ou mot de passe incorrect.",
+    "lockedOut": "Trop de tentatives. Réessayez dans 5 minutes.",
+    "passwordMismatch": "Les mots de passe ne correspondent pas.",
+    "passwordLength": "Choisissez un mot de passe d'au moins 8 caractères.",
+    "emailInvalid": "Saisissez une adresse e-mail valide.",
+    "emailTaken": "Un compte existe déjà avec cette adresse e-mail.",
+    "resetInvalid": "Ce lien est invalide ou a expiré. Demandez-en un nouveau.",
+    "payment": "Le paiement n'a pas pu être lancé. Votre fête est enregistrée ; réessayez plus tard.",
+    "notFound": "Cette page n'existe pas.",
+    "server": "Une erreur s'est produite. Veuillez réessayer.",
+    "home": "Aller à la page d'accueil"
+  },
+  "email": {
+    "resetSubject": "Réinitialiser votre mot de passe PartySnaps",
+    "resetBody": "Cliquez sur le lien ci-dessous pour choisir un nouveau mot de passe. Le lien est valable 2 heures.",
+    "resetIgnore": "Vous n'avez rien demandé ? Vous n'avez rien à faire."
+  }
+}

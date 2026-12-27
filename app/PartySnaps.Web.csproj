@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
+    <UserSecretsId>partysnaps-web-5f0c1f6e</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AWSSDK.S3" Version="3.7.412.2" />
+    <PackageReference Include="BCrypt.Net-Next" Version="4.2.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.16" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16" PrivateAssets="all" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
+    <PackageReference Include="QRCoder" Version="1.10.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Locales\*.json" LogicalName="Locales.%(Filename)" WithCulture="false" />
+    <Content Remove="Locales\*.json" />
+  </ItemGroup>
+
+  <!-- Bouwt de CSS mee bij F5 in Visual Studio; de Dockerfile doet dit in een aparte stap -->
+  <Target Name="Tailwind" BeforeTargets="ResolveProjectStaticWebAssets;BeforeBuild" Condition="'$(SkipTailwind)' != 'true'"
+          Inputs="Styles\input.css;package.json;@(RazorComponent);@(Content)" Outputs="wwwroot\tailwind.css">
+    <Exec Command="npm ci" Condition="!Exists('node_modules')" />
+    <Exec Command="npm run build" />
+    <Touch Files="wwwroot\tailwind.css" />
+  </Target>
+</Project>

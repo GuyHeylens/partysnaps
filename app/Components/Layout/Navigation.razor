@@ -1,0 +1,50 @@
+<header class="relative z-50 bg-white shadow-sm">
+    <div class="container flex items-center justify-between p-4">
+        <a href="/" class="flex items-center gap-2">
+            <img src="images/favicon-32x32.png" alt="" class="h-10" />
+            <span class="text-xl font-semibold">@T["app.name"]</span>
+        </a>
+
+        <nav class="hidden items-center gap-6 md:flex">@Links</nav>
+        <div class="hidden items-center gap-4 md:flex">@Account</div>
+
+        <details class="group md:hidden">
+            <summary class="rounded-lg p-2 hover:bg-gray-100" aria-label="@T["nav.menu"]">
+                <Icon Name="menu" Class="h-6 w-6 group-open:hidden" />
+                <Icon Name="x" Class="hidden h-6 w-6 group-open:block" />
+            </summary>
+            <div class="absolute inset-x-0 top-full flex flex-col items-center gap-6 border-t bg-white p-8 text-lg font-medium shadow-lg"
+                 onclick="if (event.target.closest('a')) this.parentElement.open = false">
+                @Links
+                @Account
+            </div>
+        </details>
+    </div>
+</header>
+
+@code {
+    RenderFragment Links => @<text>
+        <a href="/#features" class="text-gray-600 hover:text-gray-900">@T["nav.features"]</a>
+        <a href="/#pricing" class="text-gray-600 hover:text-gray-900">@T["nav.pricing"]</a>
+        <a href="/#how-it-works" class="text-gray-600 hover:text-gray-900">@T["nav.howItWorks"]</a>
+    </text>;
+
+    RenderFragment Account => @<text>
+        <LanguageSwitcher />
+        <AuthorizeView>
+            <Authorized>
+                <a href="/userdashboard" title="@context.User.Identity!.Name" aria-label="Dashboard" class="p-2 text-gray-700 hover:text-gray-900">
+                    <Icon Name="user" Class="h-6 w-6" />
+                </a>
+                <form method="post" action="/logout">
+                    <AntiforgeryToken />
+                    <button class="btn btn-outline">@T["nav.logout"]</button>
+                </form>
+            </Authorized>
+            <NotAuthorized>
+                <a href="/login" class="btn btn-outline">@T["nav.login"]</a>
+                <a href="/sign-up" class="btn">@T["nav.signup"]</a>
+            </NotAuthorized>
+        </AuthorizeView>
+    </text>;
+}

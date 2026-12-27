@@ -1,0 +1,392 @@
+{
+  "app": {
+    "name": "PartySnaps"
+  },
+  "nav": {
+    "features": "Functies",
+    "pricing": "Prijzen",
+    "howItWorks": "Hoe werkt het",
+    "login": "Inloggen",
+    "signup": "Registreren",
+    "logout": "Uitloggen",
+    "menu": "Menu"
+  },
+  "hero": {
+    "title": "Wegwerpcamera’s zijn zó jaren ‘90",
+    "subtitle": "Tijd voor iets beters: laat je gasten foto’s maken en uploaden met één simpele scan. Geen rolletjes, geen gedoe, wél alle herinneringen.",
+    "getStarted": "Aan de slag",
+    "learnMore": "Meer informatie"
+  },
+  "howItWorks": {
+    "title": "Hoe werkt het",
+    "step1": {
+      "title": "1. Maak je feest aan",
+      "description": "Registreer en vul je feestgegevens in. Kies een prijspakket dat bij je past."
+    },
+    "step2": {
+      "title": "2. Deel QR-codes",
+      "description": "Print de gegenereerde QR-codes en plaats ze op de tafels op je feestlocatie."
+    },
+    "step3": {
+      "title": "3. Verzamel foto’s",
+      "description": "Gasten scannen de QR-code en uploaden hun foto’s direct naar jouw feestgalerij."
+    }
+  },
+  "pricing": {
+    "title": "Eenvoudige prijzen",
+    "subtitle": "Kies het perfecte pakket voor je speciale dag",
+    "basic": {
+      "title": "Basic",
+      "description": "Voor intieme bijeenkomsten",
+      "price": "10€",
+      "period": "éénmalig",
+      "features": [
+        "Tot 100 foto’s",
+        "QR-codes",
+        "30 dagen toegang"
+      ],
+      "cta": "Kies Basic"
+    },
+    "premium": {
+      "title": "Premium",
+      "description": "Voor middelgrote feesten",
+      "price": "25€",
+      "period": "éénmalig",
+      "popular": "MEEST GEKOZEN",
+      "features": [
+        "Tot 500 foto’s",
+        "QR-code",
+        "90 dagen toegang",
+        "Publieke fotogalerij",
+        "Live diavoorstelling"
+      ],
+      "cta": "Kies Premium"
+    },
+    "luxury": {
+      "title": "Luxury",
+      "description": "Voor grote feesten",
+      "price": "50€",
+      "period": "éénmalig",
+      "features": [
+        "Onbeperkt aantal foto’s",
+        "QR-code",
+        "1 jaar toegang",
+        "Publieke fotogalerij",
+        "Live diavoorstelling"
+      ],
+      "cta": "Kies Luxury"
+    }
+  },
+  "features": {
+    "title": "Functies",
+    "easySetup": {
+      "title": "Eenvoudige setup",
+      "description": "Maak in enkele minuten je feest aan en begin herinneringen te verzamelen."
+    },
+    "simpleUploads": {
+      "title": "Gemakkelijk uploaden",
+      "description": "Gasten kunnen foto’s uploaden met slechts een paar tikken."
+    },
+    "gallery": {
+      "title": "Prachtige galerij",
+      "description": "Alle foto’s overzichtelijk in één prachtige, makkelijk te bekijken galerij."
+    },
+    "photoGallery": {
+      "title": "Publieke fotogalerij",
+      "description": "Deel een publieke galerij-link met je gasten zodat iedereen de mooiste momenten kan herbeleven. Beschikbaar in Premium en Luxury."
+    },
+    "slideshow": {
+      "title": "Live diavoorstelling",
+      "description": "Toon foto’s op een groot scherm tijdens je feest. Nieuwe uploads verschijnen automatisch in real time. Beschikbaar in Premium en Luxury."
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Inloggen",
+      "description": "Log in om je feest te beheren",
+      "email": "E-mail",
+      "password": "Wachtwoord",
+      "submit": "Inloggen",
+      "forgotPassword": "Wachtwoord vergeten?",
+      "noAccountYet": "Nog geen account?"
+    },
+    "signup": {
+      "title": "Account aanmaken",
+      "description": "Registreer om je feest aan te maken",
+      "firstName": "Voornaam",
+      "lastName": "Achternaam",
+      "email": "E-mail",
+      "password": "Wachtwoord",
+      "repeatPassword": "Herhaal wachtwoord",
+      "submit": "Registreren",
+      "confirmAccountTitle": "Welkom bij PartySnaps!",
+      "confirmAccountDescription": "Je account is aangemaakt en je bent meteen aangemeld.",
+      "alreadyHaveAnAccount": "Heb je al een account?"
+    },
+    "reset": {
+      "title": "Wachtwoord herstellen",
+      "description": "Vul je e-mailadres in en wij sturen je een link om je wachtwoord te resetten",
+      "email": "E-mail",
+      "submit": "Opslaan",
+      "alreadyHaveAnAccount": "Heb je al een account?",
+      "resetPassword": "Wachtwoord herstellen",
+      "newPassword": "Nieuw wachtwoord"
+    },
+    "forgot": {
+      "title": "Wachtwoord vergeten",
+      "description": "Instructies voor wachtwoordherstel zijn verzonden",
+      "email": "E-mail",
+      "submit": "Opslaan",
+      "alreadyHaveAnAccount": "Heb je al een account?",
+      "resetPassword": "Wachtwoord herstellen",
+      "newPassword": "Nieuw wachtwoord",
+      "checkEmail": "Controleer je e-mail",
+      "content": "Als je je hebt geregistreerd met e-mail en wachtwoord, ontvang je een e-mail om je wachtwoord te resetten."
+    }
+  },
+  "partyCreation": {
+    "title": "Feest aanmaken",
+    "subtitle": "Vul je gegevens in om te beginnen"
+  },
+  "footer": {
+    "description": "Leg elk moment van je speciale dag vast met hulp van je gasten.",
+    "quickLinks": "Snelle links",
+    "home": "Home",
+    "legal": "Juridisch",
+    "privacyPolicy": "Privacybeleid",
+    "termsOfService": "Gebruiksvoorwaarden",
+    "cookiePolicy": "Cookiebeleid",
+    "contact": "Contact",
+    "copyright": "© {{year}} PartySnaps. Alle rechten voorbehouden. Partysnaps is eigendom van MOSP BV."
+  },
+  "partyForm": {
+    "title": "Feest aanmaken",
+    "description": "Stel je feest in en ontvang je persoonlijke QR-code voor het delen van foto’s.",
+    "steps": {
+      "partyDetails": {
+        "title": "Feestgegevens",
+        "description": "Vul informatie over je feest in"
+      },
+      "selectPackage": {
+        "title": "Kies pakket",
+        "description": "Kies het pakket dat bij je past"
+      },
+      "payment": {
+        "title": "Betaling",
+        "description": "Rond je betaling af"
+      },
+      "qrCode": {
+        "title": "QR-code",
+        "description": "Ontvang je QR-code"
+      }
+    },
+    "fields": {
+      "partyName": "Feestnaam",
+      "partyNamePlaceHolder": "Voer feestnaam in",
+      "partyDate": "Feestdatum",
+      "venue": "Locatie",
+      "venuePlaceHolder": "Voer locatie in",
+      "additionalInfo": "Extra informatie (optioneel)",
+      "additionalInfoPlaceHolder": "Eventuele extra details over je feest",
+      "referralName": "Verwijzer (optioneel)",
+      "referralNamePlaceHolder": "Wie heeft je verwezen?",
+      "discountCode": "Kortingscode (optioneel)",
+      "discountCodePlaceHolder": "Vul kortingscode in",
+      "partyNameError": "Feestnaam is verplicht",
+      "partyDateError": "Feestdatum is verplicht en moet in de toekomst liggen",
+      "venueError": "Locatie is verplicht",
+      "referralCode": "Verwijzer code (optioneel)",
+      "referralCodePlaceHolder": "211b0469-8b89-42b0-8e50-3b75224406af",
+      "partyslug": "Einde van het webadres (slug).",
+      "partySlugMissing": "De slug moet ingevuld zijn en uniek zijn.",
+      "partySlugPlaceHolder": "huwelijk-johan-ann-2025-07-27",
+      "galleryPublic": "Publieke fotogalerij",
+      "galleryPublicDescription": "Laat iedereen met de link de fotogalerij van je feest bekijken."
+    },
+    "packages": {
+      "basic": {
+        "title": "Basic",
+        "price": "10€",
+        "features": [
+          "QR-code",
+          "100 foto uploads",
+          "30 dagen toegang"
+        ]
+      },
+      "premium": {
+        "title": "Premium",
+        "price": "25€",
+        "features": [
+          "QR-code",
+          "500 foto uploads",
+          "90 dagen toegang",
+          "Publieke fotogalerij",
+          "Live diavoorstelling"
+        ]
+      },
+      "luxury": {
+        "title": "Luxury",
+        "price": "50€",
+        "features": [
+          "QR-code",
+          "Onbeperkte uploads",
+          "1 jaar toegang",
+          "Publieke fotogalerij",
+          "Live diavoorstelling"
+        ]
+      }
+    },
+    "payment": {
+      "summary": "Besteloverzicht",
+      "package": "Pakket:",
+      "total": "Totaal:",
+      "method": "Betaalmethode",
+      "creditCard": "Creditcard",
+      "paypal": "PayPal",
+      "bankTransfer": "Overschrijving",
+      "cardNumber": "Kaartnummer",
+      "expiryDate": "Vervaldatum",
+      "cvc": "CVC",
+      "nameOnCard": "Naam op kaart",
+      "paypalDescription": "Klik op de knop hieronder om met PayPal te betalen.",
+      "continueWithPaypal": "Verder met PayPal",
+      "bankDetails": "Bankgegevens voor overschrijving",
+      "accountName": "Rekeninghouder: MOSP BV",
+      "accountNumber": "Rekeningnummer: BE03731056629884",
+      "routingNumber": "Bankcode: 987654321",
+      "bank": "Bank: KBC",
+      "reference": "Gelieve je naam en emailadres als referentie te vermelden",
+      "payconiq": "Payconiq",
+      "payconiqDescription": "When using Payconiq, also send us an email so we know the payment was done.",
+      "paid": "Betaald",
+      "unpaid": "Nog niet betaald",
+      "mollieDescription": "Je wordt veilig omgeleid naar Mollie om de betaling af te ronden."
+    },
+    "success": {
+      "title": "Feest succesvol aangemaakt!",
+      "description": "Je feest is aangemaakt en je QR-code is klaar. Print hem uit en plaats hem op de tafels tijdens je feest.",
+      "downloadQR": "Download QR-code",
+      "support": "Hulp nodig? Contacteer ons supportteam via support@partysnaps.eu",
+      "goToDashboard": "Ga naar dashboard"
+    },
+    "buttons": {
+      "back": "Terug",
+      "next": "Volgende",
+      "toDashboard": "Terug naar dashboard",
+      "createParty": "Betaal en feest aanmaken"
+    }
+  },
+  "photoGallery": {
+    "title": "Fotogalerij",
+    "search": "Zoek op gastnaam",
+    "tabs": {
+      "all": "Alle foto’s",
+      "liked": "Geliked"
+    },
+    "downloadAll": "Alles downloaden",
+    "noPhotos": "Geen foto’s gevonden",
+    "clearFilters": "Filters wissen",
+    "likes": "likes"
+  },
+  "dashboard": {
+    "party": "Feestgegevens",
+    "partyDescription": "Je feestinformatie kan niet worden aangepast.",
+    "package": "Pakket",
+    "editDetails": "Details bewerken",
+    "tabs": {
+      "overview": "Overzicht",
+      "photos": "Foto’s",
+      "qrcodes": "QR-codes",
+      "settings": "Instellingen"
+    },
+    "storageUsed": "Gebruikte opslag",
+    "totalPhotos": "Totaal aantal foto’s",
+    "contributingGuests": "Meewerkende gasten",
+    "recentPhotos": "Recente foto’s",
+    "recentPhotosDescription": "De laatste foto’s die door je gasten zijn geüpload",
+    "viewAllPhotos": "Alle foto’s bekijken",
+    "viewMore": "Meer bekijken",
+    "photoGallery": "Fotogalerij",
+    "photoGalleryDescription": "Alle foto’s die door je gasten zijn geüpload",
+    "qrCodes": "QR-codes",
+    "qrCodesDescription": "Download en print QR-codes voor je tafels",
+    "qrCodesDownload": "Download QR-code",
+    "table": "Tafel",
+    "download": "Downloaden",
+    "regenerateQRCodes": "QR-codes opnieuw genereren",
+    "partyDetails": "Feestgegevens",
+    "partyDetailsDescription": "Werk je feestinformatie bij",
+    "partyName": "Feest naam",
+    "partyDate": "Feestdatum",
+    "venue": "Locatie",
+    "dangerZone": "Gevaarzone",
+    "dangerZoneDescription": "Als je je feest verwijdert, kun je dit niet ongedaan maken. Weet je het zeker?",
+    "deleteParty": "Feest verwijderen",
+    "saveChanges": "Wijzigingen opslaan",
+    "editPartyDetails": "Feestgegevens bewerken",
+    "editPartyDetailsDescription": "Pas hier je feestinformatie aan. Klik op opslaan als je klaar bent.",
+    "loadingparty": "Feest wordt geladen...",
+    "nopartyFound": "We konden geen feest vinden.",
+    "noPartyFoundCreateNew": "Nog geen feest? Maak hieronder een nieuw feest aan:",
+    "createParty": "Feest aanmaken",
+    "galleryUrl": "Fotogalerij URL",
+    "slideshowUrl": "Diavoorstelling URL",
+    "copy": "Kopiëren"
+  },
+  "qrDisplay": {
+    "title": "Scan de QR-code om je foto's te delen",
+    "description": "Print deze pagina en plaats de QR-code op de tafels op je feest zodat gasten eenvoudig foto’s kunnen delen.",
+    "visit": "Of bezoek:",
+    "printButton": "Print QR-code",
+    "partyDatePassedTitle": "Oops, je bent net te laat!",
+    "partyDatePassedSubTitle": "Het feest is ondertussen afgelopen. Hopelijk heb je gedanst, gelachen en foto's gemaakt toen het nog kon!"
+  },
+  "language": {
+    "en": "English",
+    "nl": "Nederlands",
+    "fr": "Français",
+    "de": "Deutsch"
+  },
+  "photoUpload": {
+    "title": "Foto's van het feest uploaden",
+    "description": "Sleep foto's hierheen of klik om te uploaden",
+    "filetypes": "JPG, PNG, GIF of WebP tot 25MB per stuk",
+    "button": "Foto's uploaden",
+    "thankYou": "Bedankt voor het delen van je foto's.",
+    "complete": "Upload voltooid!",
+    "uploading": "Uploaden...",
+    "failed": "Deze foto's zijn niet geüpload:",
+    "tooLarge": "groter dan 25MB",
+    "badType": "geen JPG, PNG, GIF of WebP",
+    "full": "Het maximum aantal foto's voor dit feest is bereikt.",
+    "error": "er ging iets mis, probeer opnieuw"
+  },
+  "guestGallery": {
+    "notFound": "Feest niet gevonden.",
+    "empty": "Nog geen foto's geüpload.",
+    "emptyHint": "Nieuwe foto's verschijnen automatisch.",
+    "photos": "foto's",
+    "close": "Sluiten",
+    "previous": "Vorige",
+    "next": "Volgende"
+  },
+  "errors": {
+    "title": "Oeps!",
+    "invalidLogin": "E-mail of wachtwoord klopt niet.",
+    "lockedOut": "Te veel pogingen. Probeer het over 5 minuten opnieuw.",
+    "passwordMismatch": "De wachtwoorden zijn niet gelijk.",
+    "passwordLength": "Kies een wachtwoord van minstens 8 tekens.",
+    "emailInvalid": "Vul een geldig e-mailadres in.",
+    "emailTaken": "Er bestaat al een account met dit e-mailadres.",
+    "resetInvalid": "Deze link is ongeldig of verlopen. Vraag een nieuwe aan.",
+    "payment": "De betaling kon niet gestart worden. Je feest is bewaard; probeer het straks opnieuw.",
+    "notFound": "Deze pagina bestaat niet.",
+    "server": "Er ging iets mis. Probeer het opnieuw.",
+    "home": "Naar de startpagina"
+  },
+  "email": {
+    "resetSubject": "Wachtwoord herstellen voor PartySnaps",
+    "resetBody": "Klik op de link hieronder om een nieuw wachtwoord te kiezen. De link is 2 uur geldig.",
+    "resetIgnore": "Heb je dit niet aangevraagd? Dan hoef je niets te doen."
+  }
+}

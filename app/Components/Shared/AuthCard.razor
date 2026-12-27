@@ -1,0 +1,15 @@
+<PageTitle>@Title - PartySnaps</PageTitle>
+
+<section class="container px-4 py-16">
+    <div class="card mx-auto max-w-md p-6">
+        <h1 class="card-title">@Title</h1>
+        <p class="hint mt-1.5 mb-6">@Description</p>
+        @ChildContent
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter] public string? Description { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

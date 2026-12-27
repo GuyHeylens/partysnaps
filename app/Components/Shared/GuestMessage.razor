@@ -1,0 +1,12 @@
+<div class="flex min-h-screen items-center justify-center bg-white px-4 text-center">
+    <div>
+        <img src="images/PartySnapsLogo_400.png" alt="PartySnaps" class="mx-auto mb-4 w-40" />
+        <h1 class="mb-2 text-2xl font-bold">@Title</h1>
+        <p class="text-gray-600">@Message</p>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter, EditorRequired] public string Message { get; set; } = "";
+}

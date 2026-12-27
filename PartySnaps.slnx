@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="app/PartySnaps.Web.csproj" />
+  <Project Path="migrate/PartySnaps.Migrate.csproj" />
+</Solution>

@@ -1,0 +1,7 @@
+.vs/
+*.user
+.env
+bin/
+obj/
+node_modules/
+app/wwwroot/tailwind.css

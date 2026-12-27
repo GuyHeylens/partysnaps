@@ -1,0 +1,392 @@
+{
+  "app": {
+    "name": "PartySnaps"
+  },
+  "nav": {
+    "features": "Features",
+    "pricing": "Pricing",
+    "howItWorks": "How It Works",
+    "login": "Log In",
+    "signup": "Register",
+    "logout": "Log out",
+    "menu": "Menu"
+  },
+  "hero": {
+    "title": "Disposable cameras are sooo last century",
+    "subtitle": "Go smarter: let your guests scan and snap. No film, no fuss, just instant photo magic.",
+    "getStarted": "Get Started",
+    "learnMore": "Learn More"
+  },
+  "howItWorks": {
+    "title": "How It Works",
+    "step1": {
+      "title": "1. Create Your Party",
+      "description": "Sign up and enter your party details. Choose a pricing plan that fits your needs."
+    },
+    "step2": {
+      "title": "2. Share QR Codes",
+      "description": "Print the generated QR codes and place them on tables at your party venue."
+    },
+    "step3": {
+      "title": "3. Collect Photos",
+      "description": "Guests scan the QR code and upload their photos directly to your party gallery."
+    }
+  },
+  "pricing": {
+    "title": "Simple Pricing",
+    "subtitle": "Choose the perfect package for your special day",
+    "basic": {
+      "title": "Basic",
+      "description": "For intimate gatherings",
+      "price": "10€",
+      "period": "one-time",
+      "features": [
+        "Up to 100 photos",
+        "QR codes",
+        "30 days access"
+      ],
+      "cta": "Select Basic"
+    },
+    "premium": {
+      "title": "Premium",
+      "description": "For medium-sized partys",
+      "price": "25€",
+      "period": "one-time",
+      "popular": "MOST POPULAR",
+      "features": [
+        "Up to 500 photos",
+        "QR code",
+        "90 days access",
+        "Public photo gallery",
+        "Live slideshow"
+      ],
+      "cta": "Select Premium"
+    },
+    "luxury": {
+      "title": "Luxury",
+      "description": "For large celebrations",
+      "price": "50€",
+      "period": "one-time",
+      "features": [
+        "Unlimited photos",
+        "QR code",
+        "1 year access",
+        "Public photo gallery",
+        "Live slideshow"
+      ],
+      "cta": "Select Luxury"
+    }
+  },
+  "features": {
+    "title": "Features",
+    "easySetup": {
+      "title": "Easy Setup",
+      "description": "Create your party in minutes and get ready to collect memories."
+    },
+    "simpleUploads": {
+      "title": "Simple Uploads",
+      "description": "Guests can easily upload photos with just a few taps."
+    },
+    "gallery": {
+      "title": "Beautiful Gallery",
+      "description": "All photos organized in one stunning, easy-to-browse gallery."
+    },
+    "photoGallery": {
+      "title": "Public Photo Gallery",
+      "description": "Share a public gallery link with your guests so everyone can browse and relive the best moments. Available in Premium and Luxury."
+    },
+    "slideshow": {
+      "title": "Live Slideshow",
+      "description": "Display photos on a big screen during your party. New uploads appear automatically in real time. Available in Premium and Luxury."
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Log in",
+      "description": "Log in to your account to manage your party",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Log In",
+      "forgotPassword": "Forgot your password?",
+      "noAccountYet": "No account?"
+    },
+    "signup": {
+      "title": "Create an Account",
+      "description": "Sign up to start creating your party",
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "email": "Email",
+      "password": "Password",
+      "repeatPassword": "Repeat password",
+      "submit": "Sign Up",
+      "alreadyHaveAnAccount": "Already have an account?",
+      "confirmAccountTitle": "Welcome to PartySnaps!",
+      "confirmAccountDescription": "Your account has been created and you're signed in."
+    },
+    "reset": {
+      "title": "Reset Your Password",
+      "description": "Type in your email and we'll send you a link to reset your password",
+      "email": "Email",
+      "submit": "Save",
+      "alreadyHaveAnAccount": "Already have an account?",
+      "resetPassword": "Reset password",
+      "newPassword": "New password"
+    },
+    "forgot": {
+      "title": "Forgot Your Password",
+      "description": "Password reset instructions sent",
+      "email": "Email",
+      "submit": "Save",
+      "alreadyHaveAnAccount": "Already have an account?",
+      "resetPassword": "Reset password",
+      "newPassword": "New password",
+      "checkEmail": "Check Your Email",
+      "content": "If you registered using your email and password, you will receive a password reset email."
+    }
+  },
+  "partyCreation": {
+    "title": "Create Your Party",
+    "subtitle": "Enter your details to get started"
+  },
+  "footer": {
+    "description": "Capture every moment of your special day with help from your guests.",
+    "quickLinks": "Quick Links",
+    "home": "Home",
+    "legal": "Legal",
+    "privacyPolicy": "Privacy Policy",
+    "termsOfService": "Terms of Service",
+    "cookiePolicy": "Cookie Policy",
+    "contact": "Contact",
+    "copyright": "© {{year}} PartySnaps. All rights reserved. Partysnaps is owned by MOSP BV"
+  },
+  "partyForm": {
+    "title": "Create Your Party",
+    "description": "Set up your party details and get your custom QR code for guests to share photos.",
+    "steps": {
+      "partyDetails": {
+        "title": "Party Details",
+        "description": "Enter information about your party"
+      },
+      "selectPackage": {
+        "title": "Select Package",
+        "description": "Choose the package that fits your needs"
+      },
+      "payment": {
+        "title": "Payment",
+        "description": "Complete your payment"
+      },
+      "qrCode": {
+        "title": "QR Code",
+        "description": "Get your QR code"
+      }
+    },
+    "fields": {
+      "partyName": "Party Name",
+      "partyNamePlaceHolder": "Enter party name",
+      "partyDate": "Party Date",
+      "venue": "Venue",
+      "venuePlaceHolder": "Enter party venue",
+      "additionalInfo": "Additional Information (Optional)",
+      "additionalInfoPlaceHolder": "Any additional details about your party",
+      "referralName": "Referral Name (Optional)",
+      "referralNamePlaceHolder": "Who referred you to us?",
+      "discountCode": "Discount Code (Optional)",
+      "discountCodePlaceHolder": "Enter discount code if you have one",
+      "partyNameError": "Party Name is required",
+      "partyDateError": "Party date is required and must be in the future",
+      "venueError": "Venue is required",
+      "referralCode": "Referral Code (Optional)",
+      "referralCodePlaceHolder": "211b0469-8b89-42b0-8e50-3b75224406af",
+      "partyslug": "Web address ending (slug).",
+      "partySlugMissing": "The slug needs to be filled in and unique",
+      "partySlugPlaceHolder": "wedding-john-anna-2025-07-27",
+      "galleryPublic": "Public photo gallery",
+      "galleryPublicDescription": "Allow anyone with the link to view the photo gallery of your party."
+    },
+    "packages": {
+      "basic": {
+        "title": "Basic",
+        "price": "10€",
+        "features": [
+          "QR code",
+          "100 photo uploads",
+          "30 days access"
+        ]
+      },
+      "premium": {
+        "title": "Premium",
+        "price": "25€",
+        "features": [
+          "QR code",
+          "500 photo uploads",
+          "90 days access",
+          "Public photo gallery",
+          "Live slideshow"
+        ]
+      },
+      "luxury": {
+        "title": "Luxury",
+        "price": "50€",
+        "features": [
+          "QR code",
+          "Unlimited uploads",
+          "1 year access",
+          "Public photo gallery",
+          "Live slideshow"
+        ]
+      }
+    },
+    "payment": {
+      "summary": "Order Summary",
+      "package": "Package:",
+      "total": "Total:",
+      "method": "Payment Method",
+      "creditCard": "Credit Card",
+      "paypal": "PayPal",
+      "bankTransfer": "Bank Transfer",
+      "cardNumber": "Card Number",
+      "expiryDate": "Expiry Date",
+      "cvc": "CVC",
+      "nameOnCard": "Name on Card",
+      "paypalDescription": "Click the button below to complete payment with PayPal.",
+      "continueWithPaypal": "Continue with PayPal",
+      "bankDetails": "Bank Transfer Details",
+      "accountName": "Account Name: MOSP BV",
+      "accountNumber": "Account Number: BE03731056629884",
+      "routingNumber": "Routing Number: 987654321",
+      "bank": "Bank: KBC",
+      "reference": "Please include your names and emailaddress as reference",
+      "payconiq": "Payconiq",
+      "payconiqDescription": "When using Payconiq, also send us an email so we know the payment was done.",
+      "paid": "Paid",
+      "unpaid": "Not paid yet",
+      "mollieDescription": "You will be safely redirected to Mollie to complete the payment."
+    },
+    "success": {
+      "title": "Party Created Successfully!",
+      "description": "Your party has been created and your QR code is ready. Print it and place it on tables at your party.",
+      "downloadQR": "Download QR Code",
+      "support": "Need help? Contact our support team at support@partysnaps.eu",
+      "goToDashboard": "Go to Dashboard"
+    },
+    "buttons": {
+      "back": "Back",
+      "next": "Next",
+      "toDashboard": "Back to dashboard",
+      "createParty": "Pay and create party"
+    }
+  },
+  "photoGallery": {
+    "title": "Photo Gallery",
+    "search": "Search by guest name",
+    "tabs": {
+      "all": "All Photos",
+      "liked": "Liked"
+    },
+    "downloadAll": "Download All",
+    "noPhotos": "No photos found",
+    "clearFilters": "Clear filters",
+    "likes": "likes"
+  },
+  "dashboard": {
+    "party": "Party details",
+    "partyDescription": "Updating your party information is not possible.",
+    "package": "Package",
+    "editDetails": "Edit Details",
+    "tabs": {
+      "overview": "Overview",
+      "photos": "Photos",
+      "qrcodes": "QR Codes",
+      "settings": "Settings"
+    },
+    "storageUsed": "Storage Used",
+    "totalPhotos": "Total Photos",
+    "contributingGuests": "Contributing Guests",
+    "recentPhotos": "Recent Photos",
+    "recentPhotosDescription": "The latest photos uploaded by your guests",
+    "viewAllPhotos": "View All Photos",
+    "viewMore": "View more",
+    "photoGallery": "Photo Gallery",
+    "photoGalleryDescription": "All photos uploaded by your guests",
+    "qrCodes": "QR Codes",
+    "qrCodesDescription": "Download and print QR codes for your tables",
+    "qrCodesDownload": "Download QR code",
+    "table": "Table",
+    "download": "Download",
+    "regenerateQRCodes": "Regenerate QR Codes",
+    "partyDetails": "Party Details",
+    "partyDetailsDescription": "Update your party information",
+    "partyName": "Party Name",
+    "partyDate": "Party Date",
+    "venue": "Venue",
+    "dangerZone": "Danger Zone",
+    "dangerZoneDescription": "Once you delete your party, there is no going back. Please be certain.",
+    "deleteParty": "Delete Party",
+    "saveChanges": "Save Changes",
+    "editPartyDetails": "Edit Party Details",
+    "editPartyDetailsDescription": "Make changes to your party information here. Click save when you're done.",
+    "loadingparty": "Loading party ...",
+    "nopartyFound": "We were unable to find a party?",
+    "noPartyFoundCreateNew": "No party? Create a new party below:",
+    "createParty": "Create party",
+    "galleryUrl": "Photo Gallery URL",
+    "slideshowUrl": "Photo Slideshow URL",
+    "copy": "Copy"
+  },
+  "qrDisplay": {
+    "title": "Scan the QR code to share your photos",
+    "description": "Print this page and place the QR code on tables at your party for guests to easily share photos.",
+    "visit": "Or visit:",
+    "printButton": "Print QR Code",
+    "partyDatePassedTitle": "Oops, you're fashionably late!",
+    "partyDatePassedSubTitle": "The party's over and the music has stopped. Hopefully, you had your moment in the spotlight (and took some great pics)!"
+  },
+  "language": {
+    "en": "English",
+    "nl": "Nederlands",
+    "fr": "Français",
+    "de": "Deutsch"
+  },
+  "photoUpload": {
+    "title": "Upload Party Photos",
+    "description": "Drag photos here or click to upload",
+    "filetypes": "JPG, PNG, GIF or WebP up to 25MB each",
+    "button": "Upload Photos",
+    "thankYou": "Thank you for sharing your photos.",
+    "complete": "Upload Complete!",
+    "uploading": "Uploading...",
+    "failed": "These photos were not uploaded:",
+    "tooLarge": "larger than 25MB",
+    "badType": "not a JPG, PNG, GIF or WebP",
+    "full": "This party has reached its maximum number of photos.",
+    "error": "something went wrong, please try again"
+  },
+  "guestGallery": {
+    "notFound": "Party not found.",
+    "empty": "No photos uploaded yet.",
+    "emptyHint": "New photos appear automatically.",
+    "photos": "photos",
+    "close": "Close",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "errors": {
+    "title": "Oops!",
+    "invalidLogin": "Email or password is incorrect.",
+    "lockedOut": "Too many attempts. Try again in 5 minutes.",
+    "passwordMismatch": "The passwords do not match.",
+    "passwordLength": "Choose a password of at least 8 characters.",
+    "emailInvalid": "Enter a valid email address.",
+    "emailTaken": "An account with this email address already exists.",
+    "resetInvalid": "This link is invalid or has expired. Request a new one.",
+    "payment": "The payment could not be started. Your party has been saved; please try again later.",
+    "notFound": "This page does not exist.",
+    "server": "Something went wrong. Please try again.",
+    "home": "Go to the home page"
+  },
+  "email": {
+    "resetSubject": "Reset your PartySnaps password",
+    "resetBody": "Click the link below to choose a new password. The link is valid for 2 hours.",
+    "resetIgnore": "Did you not request this? Then you don't need to do anything."
+  }
+}

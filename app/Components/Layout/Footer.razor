@@ -1,0 +1,52 @@
+<footer class="no-print bg-gray-900 py-12 text-white">
+    <div class="container px-4">
+        <div class="grid gap-8 md:grid-cols-4">
+            <div>
+                <div class="mb-4 flex items-center gap-2">
+                    <img src="images/favicon-32x32.png" alt="" class="h-10" />
+                    <span class="text-xl font-semibold">PartySnaps</span>
+                </div>
+                <p class="text-gray-400">@T["footer.description"]</p>
+            </div>
+            <div>
+                <h3 class="mb-4 text-lg font-semibold">@T["footer.quickLinks"]</h3>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="/" class="hover:text-white">@T["footer.home"]</a></li>
+                    <li><a href="/#features" class="hover:text-white">@T["nav.features"]</a></li>
+                    <li><a href="/#pricing" class="hover:text-white">@T["nav.pricing"]</a></li>
+                    <li><a href="/#how-it-works" class="hover:text-white">@T["nav.howItWorks"]</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="mb-4 text-lg font-semibold">@T["footer.legal"]</h3>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="/privacy.html" class="hover:text-white">@T["footer.privacyPolicy"]</a></li>
+                    <li><a href="/terms.html" class="hover:text-white">@T["footer.termsOfService"]</a></li>
+                    <li><a href="/cookie-policy.html" class="hover:text-white">@T["footer.cookiePolicy"]</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="mb-4 text-lg font-semibold">@T["footer.contact"]</h3>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="mailto:support@partysnaps.eu" class="hover:text-white">support@partysnaps.eu</a></li>
+                    <li>+32 469 49 75 92</li>
+                    <li>
+                        Built in Belgium
+                        <svg viewBox="0 0 3 2" class="ml-1 inline h-[1.2em] border border-white" preserveAspectRatio="none" aria-hidden="true">
+                            <path fill="#000" d="M0 0h1v2H0z" /><path fill="#ffd90c" d="M1 0h1v2H1z" /><path fill="#f31830" d="M2 0h1v2H2z" />
+                        </svg>
+                    </li>
+                    <li>
+                        Hosted in Europe
+                        <svg viewBox="0 0 30 20" class="ml-1 inline h-[1.2em] border border-white" aria-hidden="true">
+                            <path fill="#039" d="M0 0h30v20H0z" />
+                            <circle cx="15" cy="10" r="6.6" fill="none" stroke="#fc0" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="0 3.456" />
+                        </svg>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <hr class="my-8 border-gray-700" />
+        <p class="text-center text-gray-400">@(T["footer.copyright"].Replace("{{year}}", DateTime.UtcNow.Year.ToString()))</p>
+    </div>
+</footer>

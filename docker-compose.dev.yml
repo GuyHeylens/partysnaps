@@ -1,0 +1,28 @@
+# Lokale database en foto-opslag voor Visual Studio: docker compose -f docker-compose.dev.yml up -d
+services:
+  postgres-dev:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: partysnaps
+      POSTGRES_PASSWORD: devpassword
+      POSTGRES_DB: partysnaps
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5436:5432" # 5432-5435 zijn al in gebruik door andere projecten
+
+  minio-dev:
+    image: minio/minio
+    environment:
+      MINIO_ROOT_USER: partysnaps_dev
+      MINIO_ROOT_PASSWORD: devpassword
+    # De bucket is een map in /data en is niet publiek, net als in productie de bedoeling is
+    entrypoint: sh -c "mkdir -p /data/partysnaps-dev && minio server /data"
+    volumes:
+      - minio_dev_data:/data
+    ports:
+      - "127.0.0.1:9010:9000"
+
+volumes:
+  postgres_dev_data:
+  minio_dev_data:

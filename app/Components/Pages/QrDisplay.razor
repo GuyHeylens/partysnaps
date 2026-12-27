@@ -1,0 +1,38 @@
+@page "/qr-display/{PartyId:guid}"
+@layout GuestLayout
+@attribute [Authorize]
+@inject PartyService Parties
+@inject IConfiguration Config
+
+<PageTitle>QR-code - PartySnaps</PageTitle>
+
+@if (party is null)
+{
+    <GuestMessage Title="@T["errors.title"]" Message="@T["guestGallery.notFound"]" />
+}
+else
+{
+    <main class="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-8 p-8 text-center">
+        <img src="images/PartySnapsLogo.png" alt="PartySnaps" width="300" />
+        <div>
+            <h1 class="mb-2 text-3xl font-bold">@party.Name</h1>
+            <p class="text-gray-600">@T["qrDisplay.title"]</p>
+        </div>
+        <img src="/parties/@party.Id/qr.png" alt="QR-code" class="w-80 rounded-lg border p-8 shadow-lg" />
+        <div class="w-full rounded-lg bg-gray-50 p-4">
+            <p class="mb-1 text-sm text-gray-600">@T["qrDisplay.visit"]</p>
+            <p class="font-mono text-lg break-all">@($"{Config["App:BaseUrl"]!.TrimEnd('/')}/photo-upload/{party.Slug}")</p>
+        </div>
+        <p class="no-print text-sm text-gray-500">@T["qrDisplay.description"]</p>
+        <button class="btn no-print w-full py-3" onclick="window.print()">@T["qrDisplay.printButton"]</button>
+    </main>
+}
+
+@code {
+    [Parameter] public Guid PartyId { get; set; }
+    [CascadingParameter] Task<AuthenticationState> AuthState { get; set; } = null!;
+    Party? party;
+
+    protected override async Task OnInitializedAsync() =>
+        party = await Parties.GetLatestAsync((await AuthState).User.UserId()) is { IsPaid: true } p && p.Id == PartyId ? p : null;
+}

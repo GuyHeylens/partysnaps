@@ -1,0 +1,54 @@
+@page "/photo-gallery/{Slug}"
+@layout GuestLayout
+@inject PartyService Parties
+
+<PageTitle>@(party?.Name ?? "PartySnaps")</PageTitle>
+<HeadContent><meta name="robots" content="noindex" /></HeadContent>
+
+@if (party is null)
+{
+    <GuestMessage Title="@T["errors.title"]" Message="@T["guestGallery.notFound"]" />
+}
+else
+{
+    <main class="container p-4 md:p-8">
+        <header class="mb-8 text-center">
+            <img src="images/PartySnapsLogo_400.png" alt="PartySnaps" class="mx-auto mb-4 w-40" />
+            <h1 class="mb-1 text-3xl font-bold">@party.Name</h1>
+            <p class="text-gray-500">@photos.Count @T["guestGallery.photos"]</p>
+        </header>
+        @if (photos.Count == 0)
+        {
+            <p class="py-16 text-center text-xl text-gray-500">@T["guestGallery.empty"]</p>
+        }
+        <div id="gallery" class="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 md:gap-4 lg:grid-cols-5">
+            @foreach (var photo in photos)
+            {
+                <button class="overflow-hidden rounded-lg shadow-sm transition-shadow hover:shadow-md">
+                    <img src="/photos/@photo.Id" alt="" loading="lazy" class="aspect-square w-full object-cover" />
+                </button>
+            }
+        </div>
+    </main>
+
+    <dialog id="lightbox" class="m-auto h-[95vh] max-h-none w-[95vw] max-w-none bg-black/95 text-white backdrop:bg-black/80">
+        <img alt="" class="h-full w-full object-contain" />
+        <button data-go="close" class="absolute top-2 right-2 rounded-full p-3 hover:bg-white/20" aria-label="@T["guestGallery.close"]"><Icon Name="x" /></button>
+        <button data-go="-1" class="absolute top-1/2 left-2 -translate-y-1/2 rounded-full p-2 hover:bg-white/20" aria-label="@T["guestGallery.previous"]"><Icon Name="chevron-left" Class="h-8 w-8" /></button>
+        <button data-go="1" class="absolute top-1/2 right-2 -translate-y-1/2 rounded-full p-2 hover:bg-white/20" aria-label="@T["guestGallery.next"]"><Icon Name="chevron-right" Class="h-8 w-8" /></button>
+        <p class="absolute bottom-4 left-1/2 -translate-x-1/2 text-sm text-white/70"></p>
+    </dialog>
+}
+
+@code {
+    [Parameter] public string Slug { get; set; } = "";
+    Party? party;
+    List<Photo> photos = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (await Parties.FindBySlugAsync(Slug) is not { GalleryPublic: true } found) return;
+        photos = await Parties.GetPhotosAsync(found.Id);
+        party = found;
+    }
+}

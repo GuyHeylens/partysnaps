@@ -1,0 +1,188 @@
+@page "/create-party"
+@attribute [Authorize]
+@rendermode @(new InteractiveServerRenderMode(prerender: false))
+@inject PartyService Parties
+@inject MollieService Mollie
+@inject NavigationManager Nav
+@inject ILogger<CreateParty> Logger
+
+<PageTitle>@T["partyForm.title"] - PartySnaps</PageTitle>
+
+@if (editContext is not null)
+{
+    <div class="container px-4 py-8 md:px-6">
+        <div class="card mx-auto max-w-4xl p-6">
+            <h1 class="card-title">@T["partyForm.title"]</h1>
+            <p class="hint mt-1.5 mb-6">@T["partyForm.description"]</p>
+
+            <ol class="flex justify-between">
+                @for (var i = 0; i < Steps.Length; i++)
+                {
+                    <li class="flex flex-col items-center gap-2 text-center text-xs @(i <= step ? "font-medium" : "text-muted-foreground")" aria-current="@(i == step ? "step" : null)">
+                        <span class="flex h-10 w-10 items-center justify-center rounded-full text-base @(i <= step ? "bg-primary text-primary-foreground" : "bg-muted")">
+                            @if (i < step) { <Icon Name="check" Class="h-5 w-5" /> } else { @(i + 1) }
+                        </span>
+                        @T[$"partyForm.steps.{Steps[i]}.title"]
+                    </li>
+                }
+            </ol>
+            <progress class="mt-4 mb-8 h-2 w-full overflow-hidden rounded-full [&::-moz-progress-bar]:bg-primary [&::-webkit-progress-bar]:bg-muted [&::-webkit-progress-value]:bg-primary" value="@(step + 1)" max="@Steps.Length"></progress>
+
+            <EditForm EditContext="editContext" OnSubmit="Next" novalidate>
+                <DataAnnotationsValidator />
+                @if (step == 0)
+                {
+                    <div class="space-y-4">
+                        <div>
+                            <label class="label" for="name">@T["partyForm.fields.partyName"]</label>
+                            <InputText id="name" class="input" maxlength="100" placeholder="@T["partyForm.fields.partyNamePlaceHolder"]" @bind-Value="form.Name" @bind-Value:after="SetSlug" />
+                            @Error(nameof(form.Name))
+                        </div>
+                        <div>
+                            <label class="label" for="date">@T["partyForm.fields.partyDate"]</label>
+                            <InputDate id="date" class="input" min="@PartyService.Today.ToString("yyyy-MM-dd")" @bind-Value="form.Date" />
+                            @Error(nameof(form.Date))
+                        </div>
+                        <div>
+                            <label class="label" for="venue">@T["partyForm.fields.venue"]</label>
+                            <InputText id="venue" class="input" maxlength="200" placeholder="@T["partyForm.fields.venuePlaceHolder"]" @bind-Value="form.Venue" />
+                            @Error(nameof(form.Venue))
+                        </div>
+                        <div>
+                            <label class="label" for="slug">@T["partyForm.fields.partyslug"]</label>
+                            <InputText id="slug" class="input" maxlength="100" placeholder="@T["partyForm.fields.partySlugPlaceHolder"]" @bind-Value="form.Slug" @bind-Value:after="@(() => slugTaken = false)" />
+                            @if (slugTaken) { <p class="error" role="alert">@T["partyForm.fields.partySlugMissing"]</p> }
+                            else { @Error(nameof(form.Slug)) }
+                        </div>
+                        <div>
+                            <label class="label" for="info">@T["partyForm.fields.additionalInfo"]</label>
+                            <InputTextArea id="info" class="input" rows="3" maxlength="2000" placeholder="@T["partyForm.fields.additionalInfoPlaceHolder"]" @bind-Value="form.AdditionalInfo" />
+                        </div>
+                        <div>
+                            <label class="label" for="referrer">@T["partyForm.fields.referralName"]</label>
+                            <InputText id="referrer" class="input" maxlength="200" placeholder="@T["partyForm.fields.referralNamePlaceHolder"]" @bind-Value="form.ReferralName" />
+                        </div>
+                        <div>
+                            <label class="label" for="referral">@T["partyForm.fields.referralCode"]</label>
+                            <InputText id="referral" class="input" maxlength="100" @bind-Value="form.ReferralCode" />
+                        </div>
+                        <div>
+                            <label class="label" for="discount">@T["partyForm.fields.discountCode"]</label>
+                            <InputText id="discount" class="input" maxlength="100" placeholder="@T["partyForm.fields.discountCodePlaceHolder"]" @bind-Value="form.DiscountCode" />
+                        </div>
+                    </div>
+                }
+                else if (step == 1)
+                {
+                    <InputRadioGroup @bind-Value="form.Package">
+                        <div class="grid gap-4 md:grid-cols-3">
+                            @foreach (var name in Package.All.Select(p => p.Name))
+                            {
+                                <label class="flex cursor-pointer flex-col rounded-lg border p-4 has-checked:border-primary has-focus-visible:outline-2">
+                                    <InputRadio Value="@name" class="sr-only" />
+                                    <span class="flex justify-between border-b pb-2 text-lg font-medium">
+                                        @T[$"partyForm.packages.{name}.title"] <b>@T[$"partyForm.packages.{name}.price"]</b>
+                                    </span>
+                                    @foreach (var feature in T.List($"partyForm.packages.{name}.features"))
+                                    {
+                                        <span class="mt-2 flex items-center gap-2 text-sm"><Icon Name="check" Class="h-4 w-4" /> @feature</span>
+                                    }
+                                </label>
+                            }
+                        </div>
+                    </InputRadioGroup>
+                }
+                else
+                {
+                    var package = Package.Get(form.Package);
+                    <div class="space-y-6">
+                        <div class="rounded-lg bg-muted p-4">
+                            <h2 class="mb-2 font-medium">@T["partyForm.payment.summary"]</h2>
+                            <p class="flex justify-between border-b pb-2"><span>@T["partyForm.payment.package"] @T[$"partyForm.packages.{package.Name}.title"]</span> <span>@package.Price€</span></p>
+                            <p class="flex justify-between pt-2 font-medium"><span>@T["partyForm.payment.total"]</span> <span>@package.Price€</span></p>
+                        </div>
+                        <p class="rounded-lg bg-muted p-4 text-center text-sm">@T["partyForm.payment.mollieDescription"]</p>
+                        @if (paymentFailed) { <p class="error" role="alert">@T["errors.payment"]</p> }
+                    </div>
+                }
+
+                <div class="mt-8 flex justify-between">
+                    <button type="button" class="btn btn-outline" disabled="@(step == 0 || busy)" @onclick="() => step--">@T["partyForm.buttons.back"]</button>
+                    <button class="btn" disabled="@busy">@T[step < 2 ? "partyForm.buttons.next" : "partyForm.buttons.createParty"]</button>
+                </div>
+            </EditForm>
+        </div>
+    </div>
+}
+
+@code {
+    static readonly string[] Steps = ["partyDetails", "selectPackage", "payment"];
+
+    [CascadingParameter] Task<AuthenticationState> AuthState { get; set; } = null!;
+    readonly PartyForm form = new();
+    EditContext? editContext;
+    Guid userId;
+    int step;
+    bool busy, slugTaken, paymentFailed;
+
+    protected override async Task OnInitializedAsync()
+    {
+        userId = (await AuthState).User.UserId();
+        if (await Parties.GetLatestAsync(userId) is { } party)
+        {
+            if (party.IsPaid)
+            {
+                Nav.NavigateTo("/userdashboard", forceLoad: true);
+                return;
+            }
+            form.Name = party.Name;
+            form.Date = party.Date;
+            form.Venue = party.Venue;
+            form.Slug = party.Slug;
+            form.AdditionalInfo = party.AdditionalInfo;
+            form.ReferralName = party.ReferralName;
+            form.ReferralCode = party.ReferralCode;
+            form.DiscountCode = party.DiscountCode;
+            form.Package = party.Package;
+        }
+        editContext = new EditContext(form);
+    }
+
+    RenderFragment? Error(string field) =>
+        editContext!.GetValidationMessages(new FieldIdentifier(form, field)).FirstOrDefault() is { } key
+            ? @<p class="error" role="alert">@T[$"partyForm.fields.{key}"]</p>
+            : null;
+
+    void SetSlug()
+    {
+        form.Slug = PartyService.Slugify(form.Name);
+        slugTaken = false;
+        editContext!.NotifyFieldChanged(new FieldIdentifier(form, nameof(form.Slug)));
+    }
+
+    async Task Next()
+    {
+        if (busy) return;
+        if (!editContext!.Validate()) { step = 0; return; }
+        if (step < 2) { step++; return; }
+
+        busy = true;
+        paymentFailed = false;
+        try
+        {
+            if (await Parties.SaveUnpaidAsync(userId, form) is not { } party)
+            {
+                slugTaken = true;
+                step = 0;
+                return;
+            }
+            Nav.NavigateTo(await Mollie.CreatePaymentAsync(party), forceLoad: true);
+        }
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
+        {
+            Logger.LogError(ex, "Betaling starten mislukt");
+            paymentFailed = true;
+        }
+        finally { busy = false; }
+    }
+}

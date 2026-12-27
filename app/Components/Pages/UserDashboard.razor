@@ -1,0 +1,195 @@
+@page "/userdashboard"
+@attribute [Authorize]
+@rendermode @(new InteractiveServerRenderMode(prerender: false))
+@using System.Globalization
+@inject PartyService Parties
+@inject IConfiguration Config
+
+<PageTitle>Dashboard - PartySnaps</PageTitle>
+
+<div class="container px-4 py-8 md:px-6">
+    @if (loaded && party is null)
+    {
+        <div class="p-8 text-center">
+            <h1 class="mb-2 text-2xl font-semibold">@T["dashboard.nopartyFound"]</h1>
+            <p class="mb-4 text-muted-foreground">@T["dashboard.noPartyFoundCreateNew"]</p>
+            <a href="/create-party" class="btn">@T["dashboard.createParty"]</a>
+        </div>
+    }
+    else if (party is not null)
+    {
+        <div class="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-center">
+            <div>
+                <h1 class="text-3xl font-bold tracking-tight">@party.Name</h1>
+                <p class="text-muted-foreground">@party.Date.ToString("D", CultureInfo.CurrentUICulture) • @party.Venue</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="badge @PackageStyle">@T[$"partyForm.packages.{party.Package}.title"]</span>
+                @if (party.IsPaid)
+                {
+                    <span class="badge border-green-200 bg-green-50 text-green-700">@T["partyForm.payment.paid"]</span>
+                }
+                else
+                {
+                    <a href="/create-party" class="badge border-red-200 bg-red-50 text-red-800 hover:bg-red-200">@T["partyForm.payment.unpaid"]</a>
+                }
+            </div>
+        </div>
+
+        <div class="mb-6 inline-flex flex-wrap rounded-md bg-muted p-1" role="tablist">
+            @foreach (var name in new[] { "overview", "photos", "qrcodes", "settings" })
+            {
+                <button role="tab" aria-selected="@(tab == name ? "true" : "false")" @onclick="() => tab = name"
+                        class="rounded px-3 py-1.5 text-sm font-medium @(tab == name ? "bg-white shadow-sm" : "text-muted-foreground")">@T[$"dashboard.tabs.{name}"]</button>
+            }
+        </div>
+
+        @if (tab == "overview")
+        {
+            <div class="mb-6 grid gap-6 md:grid-cols-3">
+                <div class="card p-6">
+                    <h2 class="mb-2 text-sm font-medium">@T["dashboard.storageUsed"]</h2>
+                    <p class="text-2xl font-bold">@((usedBytes / 1024.0 / 1024).ToString("0.#")) MB <span class="hint font-normal">/ @package!.StorageMb MB</span></p>
+                    <progress class="mt-2 h-2 w-full overflow-hidden rounded-full [&::-moz-progress-bar]:bg-primary [&::-webkit-progress-bar]:bg-muted [&::-webkit-progress-value]:bg-primary" value="@(usedBytes / 1024 / 1024)" max="@package.StorageMb"></progress>
+                </div>
+                <div class="card p-6">
+                    <h2 class="mb-2 text-sm font-medium">@T["dashboard.totalPhotos"]</h2>
+                    <p class="flex items-center gap-2 text-2xl font-bold"><Icon Name="image" Class="h-5 w-5 text-muted-foreground" /> @photoCount <span class="hint font-normal">/ @(package.MaxPhotos?.ToString() ?? "∞")</span></p>
+                </div>
+            </div>
+            <div class="card p-6">
+                <h2 class="card-title">@T["dashboard.recentPhotos"]</h2>
+                <p class="hint mb-6">@T["dashboard.recentPhotosDescription"]</p>
+                @PhotoGrid(photos.Take(4))
+            </div>
+        }
+        else if (tab == "photos")
+        {
+            <div class="card p-6">
+                <h2 class="card-title">@T["dashboard.photoGallery"]</h2>
+                <p class="hint mb-6">@T["dashboard.photoGalleryDescription"]</p>
+                @PhotoGrid(photos)
+                <div class="mt-6 flex justify-between">
+                    @if (photoCount > 0)
+                    {
+                        <a href="/parties/@party.Id/photos.zip" download class="btn btn-outline"><Icon Name="download" Class="h-4 w-4" /> @T["dashboard.download"]</a>
+                    }
+                    @if (photos.Count < photoCount)
+                    {
+                        <button class="btn" @onclick="LoadMore">@T["dashboard.viewMore"]</button>
+                    }
+                </div>
+            </div>
+        }
+        else if (tab == "qrcodes")
+        {
+            <div class="card p-6">
+                <h2 class="card-title">@T["dashboard.qrCodes"]</h2>
+                <p class="hint mb-6">@T["dashboard.qrCodesDescription"]</p>
+                @if (party.IsPaid)
+                {
+                    <div class="flex max-w-md flex-col items-center gap-4 rounded-lg border p-6">
+                        <img src="/parties/@party.Id/qr.png" alt="QR-code" class="h-64 w-64" />
+                        <a href="/qr-display/@party.Id" target="_blank" class="btn w-full"><Icon Name="download" Class="h-4 w-4" /> @T["dashboard.qrCodesDownload"]</a>
+                    </div>
+                }
+                else
+                {
+                    <a href="/create-party" class="btn">@T["partyForm.payment.unpaid"]</a>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="card space-y-4 p-6">
+                <div>
+                    <h2 class="card-title">@T["dashboard.party"]</h2>
+                    <p class="hint">@T["dashboard.partyDescription"]</p>
+                </div>
+                <div class="grid gap-4 md:grid-cols-2">
+                    @foreach (var (label, value) in new[] { ("partyName", party.Name), ("partyDate", party.Date.ToString("d", CultureInfo.CurrentUICulture)), ("venue", party.Venue), ("package", T[$"partyForm.packages.{party.Package}.title"]) })
+                    {
+                        <label class="label">@T[$"dashboard.{label}"]<input class="input mt-2 font-normal" value="@value" disabled /></label>
+                    }
+                </div>
+                @if (package!.HasGallery)
+                {
+                    <label class="flex cursor-pointer items-center justify-between gap-4 rounded-lg border p-4">
+                        <span>
+                            <span class="text-sm font-medium">@T["partyForm.fields.galleryPublic"]</span>
+                            <span class="hint block">@T["partyForm.fields.galleryPublicDescription"]</span>
+                        </span>
+                        <input type="checkbox" role="switch" checked="@party.GalleryPublic" @onchange="ToggleGallery"
+                               class="relative h-6 w-11 shrink-0 cursor-pointer appearance-none rounded-full bg-gray-300 transition-colors before:absolute before:top-0.5 before:left-0.5 before:h-5 before:w-5 before:rounded-full before:bg-white before:transition-transform checked:bg-primary checked:before:translate-x-5" />
+                    </label>
+                }
+                @if (party.GalleryPublic)
+                {
+                    <div class="space-y-3 rounded-lg border p-4">
+                        @foreach (var (label, path) in new[] { ("galleryUrl", "photo-gallery"), ("slideshowUrl", "photo-slideshow") })
+                        {
+                            <label class="label mb-0" for="@path">@T[$"dashboard.{label}"]</label>
+                            <div class="flex gap-2">
+                                <input id="@path" class="input" readonly value="@($"{Config["App:BaseUrl"]!.TrimEnd('/')}/{path}/{party.Slug}")" />
+                                <button class="btn btn-outline" onclick="navigator.clipboard.writeText(this.previousElementSibling.value)">@T["dashboard.copy"]</button>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        }
+    }
+</div>
+
+@code {
+    const int PageSize = 20;
+
+    [CascadingParameter] Task<AuthenticationState> AuthState { get; set; } = null!;
+    Guid userId;
+    Party? party;
+    Package? package;
+    List<Photo> photos = [];
+    int photoCount;
+    long usedBytes;
+    string tab = "overview";
+    bool loaded;
+
+    string PackageStyle => party!.Package switch
+    {
+        "basic" => "border-blue-200 bg-blue-50 text-blue-700",
+        "premium" => "border-yellow-200 bg-yellow-50 text-yellow-800",
+        _ => "border-purple-200 bg-purple-50 text-purple-700",
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        userId = (await AuthState).User.UserId();
+        party = await Parties.GetLatestAsync(userId);
+        if (party is not null)
+        {
+            package = Package.Get(party.Package);
+            (photoCount, usedBytes) = await Parties.GetUsageAsync(party.Id);
+            await LoadMore();
+        }
+        loaded = true;
+    }
+
+    async Task LoadMore() => photos.AddRange(await Parties.GetPhotosAsync(party!.Id, photos.Count, PageSize));
+
+    async Task ToggleGallery(ChangeEventArgs e)
+    {
+        var value = (bool)e.Value!;
+        await Parties.SetGalleryPublicAsync(userId, party!.Id, value);
+        party.GalleryPublic = value;
+    }
+
+    RenderFragment PhotoGrid(IEnumerable<Photo> items) => @<div class="grid grid-cols-2 gap-4 md:grid-cols-4">
+        @foreach (var photo in items)
+        {
+            <figure @key="photo.Id">
+                <img src="/photos/@photo.Id" alt="" loading="lazy" class="aspect-square w-full rounded-md object-cover" />
+                <figcaption class="hint mt-2">@PartyService.ToLocal(photo.CreatedAt).ToString("g", CultureInfo.CurrentUICulture)</figcaption>
+            </figure>
+        }
+    </div>;
+}

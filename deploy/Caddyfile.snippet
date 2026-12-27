@@ -1,0 +1,9 @@
+# Toevoegen aan de gedeelde Caddyfile op de Hetzner-server
+partysnaps.eu {
+    encode zstd gzip
+    reverse_proxy 127.0.0.1:5062
+}
+
+www.partysnaps.eu {
+    redir https://partysnaps.eu{uri} permanent
+}

@@ -1,0 +1,392 @@
+{
+  "app": {
+    "name": "PartySnaps"
+  },
+  "nav": {
+    "features": "Funktionen",
+    "pricing": "Preise",
+    "howItWorks": "So funktioniert’s",
+    "login": "Anmelden",
+    "signup": "Registrieren",
+    "logout": "Abmelden",
+    "menu": "Menü"
+  },
+  "hero": {
+    "title": "Einwegkamera? Nein danke!",
+    "subtitle": "Lass deine Gäste einfach scannen und knipsen. Kein Filmchaos – nur Spaß und alle Fotos an één Ort.",
+    "getStarted": "Jetzt starten",
+    "learnMore": "Mehr erfahren"
+  },
+  "howItWorks": {
+    "title": "So funktioniert’s",
+    "step1": {
+      "title": "1. Erstelle deine Party",
+      "description": "Registriere dich und gib die Details deiner Party ein. Wähle ein Preispaket, das zu dir passt."
+    },
+    "step2": {
+      "title": "2. QR-Codes teilen",
+      "description": "Drucke die generierten QR-Codes aus und platziere sie auf den Tischen deiner Location."
+    },
+    "step3": {
+      "title": "3. Fotos sammeln",
+      "description": "Gäste scannen den QR-Code und laden ihre Fotos direkt in deine Party-Galerie hoch."
+    }
+  },
+  "pricing": {
+    "title": "Einfache Preise",
+    "subtitle": "Wähle das perfekte Paket für deinen besonderen Tag",
+    "basic": {
+      "title": "Basic",
+      "description": "Für kleine Feiern",
+      "price": "10€",
+      "period": "einmalig",
+      "features": [
+        "Bis zu 100 Fotos",
+        "QR-Codes",
+        "30 Tage Zugriff"
+      ],
+      "cta": "Basic auswählen"
+    },
+    "premium": {
+      "title": "Premium",
+      "description": "Für mittlere Feiern",
+      "price": "25€",
+      "period": "einmalig",
+      "popular": "AM BELIEBTESTEN",
+      "features": [
+        "Bis zu 500 Fotos",
+        "QR-Code",
+        "90 Tage Zugriff",
+        "Öffentliche Fotogalerie",
+        "Live-Diashow"
+      ],
+      "cta": "Premium auswählen"
+    },
+    "luxury": {
+      "title": "Luxury",
+      "description": "Für große Feiern",
+      "price": "50€",
+      "period": "einmalig",
+      "features": [
+        "Unbegrenzte Fotos",
+        "QR-Code",
+        "1 Jahr Zugriff",
+        "Öffentliche Fotogalerie",
+        "Live-Diashow"
+      ],
+      "cta": "Luxury auswählen"
+    }
+  },
+  "features": {
+    "title": "Funktionen",
+    "easySetup": {
+      "title": "Einfache Einrichtung",
+      "description": "Erstelle deine Party in wenigen Minuten und beginne, Erinnerungen zu sammeln."
+    },
+    "simpleUploads": {
+      "title": "Einfache Uploads",
+      "description": "Gäste können Fotos mit nur wenigen Klicks hochladen."
+    },
+    "gallery": {
+      "title": "Schöne Galerie",
+      "description": "Alle Fotos sind in einer übersichtlichen und attraktiven Galerie organisiert."
+    },
+    "photoGallery": {
+      "title": "Öffentliche Fotogalerie",
+      "description": "Teile einen öffentlichen Galerie-Link mit deinen Gästen, damit alle die schönsten Momente noch einmal erleben können. Verfügbar in Premium und Luxury."
+    },
+    "slideshow": {
+      "title": "Live-Diashow",
+      "description": "Zeige Fotos auf einem großen Bildschirm während deiner Party. Neue Uploads erscheinen automatisch in Echtzeit. Verfügbar in Premium und Luxury."
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Anmelden",
+      "description": "Melde dich an, um deine Party zu verwalten",
+      "email": "E-Mail",
+      "password": "Passwort",
+      "submit": "Anmelden",
+      "forgotPassword": "Passwort vergessen?",
+      "noAccountYet": "Noch kein Konto?"
+    },
+    "signup": {
+      "title": "Konto erstellen",
+      "description": "Registriere dich, um deine Party zu erstellen",
+      "firstName": "Vorname",
+      "lastName": "Nachname",
+      "email": "E-Mail",
+      "password": "Passwort",
+      "repeatPassword": "Passwort wiederholen",
+      "submit": "Registrieren",
+      "alreadyHaveAnAccount": "Du hast schon ein Konto?",
+      "confirmAccountTitle": "Willkommen bei PartySnaps!",
+      "confirmAccountDescription": "Dein Konto wurde erstellt und du bist sofort angemeldet."
+    },
+    "reset": {
+      "title": "Passwort zurücksetzen",
+      "description": "Gib deine E-Mail-Adresse ein und wir senden dir einen Link zum Zurücksetzen deines Passworts",
+      "email": "E-Mail",
+      "submit": "Speichern",
+      "alreadyHaveAnAccount": "Bereits ein Konto?",
+      "resetPassword": "Passwort zurücksetzen",
+      "newPassword": "Neues Passwort"
+    },
+    "forgot": {
+      "title": "Passwort vergessen",
+      "description": "Anleitung zum Zurücksetzen des Passworts wurde gesendet",
+      "email": "E-Mail",
+      "submit": "Speichern",
+      "alreadyHaveAnAccount": "Bereits ein Konto?",
+      "resetPassword": "Passwort zurücksetzen",
+      "newPassword": "Neues Passwort",
+      "checkEmail": "E-Mails prüfen",
+      "content": "Wenn du dich mit E-Mail und Passwort registriert hast, erhältst du eine E-Mail zum Zurücksetzen deines Passworts."
+    }
+  },
+  "partyCreation": {
+    "title": "Party erstellen",
+    "subtitle": "Gib deine Daten ein, um zu beginnen"
+  },
+  "footer": {
+    "description": "Halte jeden Moment deines besonderen Tages mit Hilfe deiner Gäste fest.",
+    "quickLinks": "Schnellzugriff",
+    "home": "Startseite",
+    "legal": "Rechtliches",
+    "privacyPolicy": "Datenschutz",
+    "termsOfService": "Nutzungsbedingungen",
+    "cookiePolicy": "Cookie-Richtlinie",
+    "contact": "Kontakt",
+    "copyright": "© {{year}} PartySnaps. Alle Rechte vorbehalten. PartySnaps ist Eigentum von MOSP BV."
+  },
+  "partyForm": {
+    "title": "Party erstellen",
+    "description": "Lege die Details deiner Party fest und erhalte deinen persönlichen QR-Code zum Teilen von Fotos.",
+    "steps": {
+      "partyDetails": {
+        "title": "Party-Details",
+        "description": "Gib Informationen zu deiner Party ein"
+      },
+      "selectPackage": {
+        "title": "Paket auswählen",
+        "description": "Wähle das passende Paket"
+      },
+      "payment": {
+        "title": "Bezahlung",
+        "description": "Schließe deine Bezahlung ab"
+      },
+      "qrCode": {
+        "title": "QR-Code",
+        "description": "Erhalte deinen QR-Code"
+      }
+    },
+    "fields": {
+      "partyName": "Partyname",
+      "partyNamePlaceHolder": "Partyname eingeben",
+      "partyDate": "Party-Datum",
+      "venue": "Veranstaltungsort",
+      "venuePlaceHolder": "Veranstaltungsort eingeben",
+      "additionalInfo": "Weitere Informationen (optional)",
+      "additionalInfoPlaceHolder": "Weitere Details zur Party",
+      "referralName": "Empfohlen von (optional)",
+      "referralNamePlaceHolder": "Wer hat dich empfohlen?",
+      "discountCode": "Rabattcode (optional)",
+      "discountCodePlaceHolder": "Rabattcode eingeben (falls vorhanden)",
+      "partyNameError": "Der Partyname ist erforderlich",
+      "partyDateError": "Das Party-Datum ist erforderlich und muss in der Zukunft liegen",
+      "venueError": "Der Veranstaltungsort ist erforderlich",
+      "referralCode": "Empfohlen von code (optional)",
+      "referralCodePlaceHolder": "211b0469-8b89-42b0-8e50-3b75224406af",
+      "partyslug": "Ende der Webadresse (Slug).",
+      "partySlugMissing": "Der Slug muss ausgefüllt und eindeutig sein.",
+      "partySlugPlaceHolder": "hochzeit-johann-anna-2025-07-27",
+      "galleryPublic": "Öffentliche Fotogalerie",
+      "galleryPublicDescription": "Erlaube jedem mit dem Link, die Fotogalerie deiner Party anzusehen."
+    },
+    "packages": {
+      "basic": {
+        "title": "Basic",
+        "price": "10€",
+        "features": [
+          "QR-Code",
+          "100 Foto-Uploads",
+          "30 Tage Zugriff"
+        ]
+      },
+      "premium": {
+        "title": "Premium",
+        "price": "25€",
+        "features": [
+          "QR-Code",
+          "500 Foto-Uploads",
+          "90 Tage Zugriff",
+          "Öffentliche Fotogalerie",
+          "Live-Diashow"
+        ]
+      },
+      "luxury": {
+        "title": "Luxury",
+        "price": "50€",
+        "features": [
+          "QR-Code",
+          "Unbegrenzte Uploads",
+          "1 Jahr Zugriff",
+          "Öffentliche Fotogalerie",
+          "Live-Diashow"
+        ]
+      }
+    },
+    "payment": {
+      "summary": "Bestellübersicht",
+      "package": "Paket:",
+      "total": "Gesamt:",
+      "method": "Zahlungsmethode",
+      "creditCard": "Kreditkarte",
+      "paypal": "PayPal",
+      "bankTransfer": "Banküberweisung",
+      "cardNumber": "Kartennummer",
+      "expiryDate": "Ablaufdatum",
+      "cvc": "CVC",
+      "nameOnCard": "Name auf der Karte",
+      "paypalDescription": "Klicke unten, um mit PayPal zu bezahlen.",
+      "continueWithPaypal": "Mit PayPal fortfahren",
+      "bankDetails": "Bankverbindung",
+      "accountName": "Kontoinhaber: MOSP BV",
+      "accountNumber": "Kontonummer: BE03731056629884",
+      "routingNumber": "Bankleitzahl: 987654321",
+      "bank": "Bank: KBC",
+      "reference": "Bitte gib deinen Namen und emailadres als Verwendungszweck an",
+      "payconiq": "Payconiq",
+      "payconiqDescription": "When using Payconiq, also send us an email so we know the payment was done.",
+      "paid": "Bezahlt",
+      "unpaid": "Noch nicht bezahlt",
+      "mollieDescription": "Du wirst sicher zu Mollie weitergeleitet, um die Zahlung abzuschließen."
+    },
+    "success": {
+      "title": "Party erfolgreich erstellt!",
+      "description": "Deine Party wurde erstellt und dein QR-Code ist bereit. Drucke ihn aus und platziere ihn auf den Tischen deiner Feier.",
+      "downloadQR": "QR-Code herunterladen",
+      "support": "Brauchst du Hilfe? Kontaktiere unser Support-Team unter support@partysnaps.eu",
+      "goToDashboard": "Zum Dashboard"
+    },
+    "buttons": {
+      "back": "Zurück",
+      "next": "Weiter",
+      "toDashboard": "Zurück zum Dashboard",
+      "createParty": "Bezahlen und Ihr Fest erstellen"
+    }
+  },
+  "photoGallery": {
+    "title": "Fotogalerie",
+    "search": "Nach Gastname suchen",
+    "tabs": {
+      "all": "Alle Fotos",
+      "liked": "Favoriten"
+    },
+    "downloadAll": "Alle herunterladen",
+    "noPhotos": "Keine Fotos gefunden",
+    "clearFilters": "Filter löschen",
+    "likes": "Gefällt mir"
+  },
+  "dashboard": {
+    "party": "Party-Details",
+    "partyDescription": "Die Aktualisierung deiner Party-Informationen ist nicht möglich.",
+    "package": "Paket",
+    "editDetails": "Details bearbeiten",
+    "tabs": {
+      "overview": "Übersicht",
+      "photos": "Fotos",
+      "qrcodes": "QR-Codes",
+      "settings": "Einstellungen"
+    },
+    "storageUsed": "Genutzter Speicher",
+    "totalPhotos": "Gesamtzahl Fotos",
+    "contributingGuests": "Mitwirkende Gäste",
+    "recentPhotos": "Neueste Fotos",
+    "recentPhotosDescription": "Die neuesten von deinen Gästen hochgeladenen Fotos",
+    "viewAllPhotos": "Alle Fotos ansehen",
+    "viewMore": "Mehr ansehen",
+    "photoGallery": "Fotogalerie",
+    "photoGalleryDescription": "Alle von deinen Gästen hochgeladenen Fotos",
+    "qrCodes": "QR-Codes",
+    "qrCodesDescription": "Lade QR-Codes für deine Tische herunter und drucke sie aus",
+    "qrCodesDownload": "QR-Code herunterladen",
+    "table": "Tisch",
+    "download": "Herunterladen",
+    "regenerateQRCodes": "QR-Codes neu generieren",
+    "partyDetails": "Party-Details",
+    "partyDetailsDescription": "Aktualisiere deine Party-Informationen",
+    "partyName": "Namen des Paares",
+    "partyDate": "Party-Datum",
+    "venue": "Veranstaltungsort",
+    "dangerZone": "Gefahrenzone",
+    "dangerZoneDescription": "Wenn du deine Party löschst, kannst du das nicht rückgängig machen. Bist du sicher?",
+    "deleteParty": "Party löschen",
+    "saveChanges": "Änderungen speichern",
+    "editPartyDetails": "Party-Details bearbeiten",
+    "editPartyDetailsDescription": "Bearbeite hier deine Party-Informationen. Klicke auf Speichern, wenn du fertig bist.",
+    "loadingparty": "Party wird geladen ...",
+    "nopartyFound": "Wir konnten keine Party finden.",
+    "noPartyFoundCreateNew": "Keine Party? Erstelle unten eine neue:",
+    "createParty": "Party erstellen",
+    "galleryUrl": "Fotogalerie-URL",
+    "slideshowUrl": "Diashow-URL",
+    "copy": "Kopieren"
+  },
+  "qrDisplay": {
+    "title": "Scanne den QR-Code, um deine Fotos zu teilen",
+    "description": "Drucke diese Seite aus und platziere den QR-Code auf den Tischen deiner Feier, damit Gäste einfach Fotos teilen können.",
+    "visit": "Oder besuche:",
+    "printButton": "QR-Code drucken",
+    "partyDatePassedTitle": "Hoppla, die Party ist schon vorbei!",
+    "partyDatePassedSubTitle": "Zu spät zum Hochladen, aber hoffentlich warst du auf der Tanzfläche statt achter der Kamera!"
+  },
+  "language": {
+    "en": "English",
+    "nl": "Nederlands",
+    "fr": "Français",
+    "de": "Deutsch"
+  },
+  "photoUpload": {
+    "title": "Partyfotos hochladen",
+    "description": "Ziehe Fotos hierher oder klicke zum Hochladen",
+    "filetypes": "JPG, PNG, GIF oder WebP bis 25 MB pro Datei",
+    "button": "Fotos hochladen",
+    "thankYou": "Danke fürs Teilen deiner Fotos.",
+    "complete": "Upload abgeschlossen!",
+    "uploading": "Wird hochgeladen...",
+    "failed": "Diese Fotos wurden nicht hochgeladen:",
+    "tooLarge": "größer als 25 MB",
+    "badType": "kein JPG, PNG, GIF oder WebP",
+    "full": "Die maximale Anzahl Fotos für diese Feier ist erreicht.",
+    "error": "etwas ist schiefgelaufen, bitte erneut versuchen"
+  },
+  "guestGallery": {
+    "notFound": "Feier nicht gefunden.",
+    "empty": "Noch keine Fotos hochgeladen.",
+    "emptyHint": "Neue Fotos erscheinen automatisch.",
+    "photos": "Fotos",
+    "close": "Schließen",
+    "previous": "Zurück",
+    "next": "Weiter"
+  },
+  "errors": {
+    "title": "Hoppla!",
+    "invalidLogin": "E-Mail oder Passwort ist falsch.",
+    "lockedOut": "Zu viele Versuche. Versuche es in 5 Minuten erneut.",
+    "passwordMismatch": "Die Passwörter stimmen nicht überein.",
+    "passwordLength": "Wähle ein Passwort mit mindestens 8 Zeichen.",
+    "emailInvalid": "Gib eine gültige E-Mail-Adresse ein.",
+    "emailTaken": "Es gibt bereits ein Konto mit dieser E-Mail-Adresse.",
+    "resetInvalid": "Dieser Link ist ungültig oder abgelaufen. Fordere einen neuen an.",
+    "payment": "Die Zahlung konnte nicht gestartet werden. Deine Feier ist gespeichert; versuche es später erneut.",
+    "notFound": "Diese Seite gibt es nicht.",
+    "server": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+    "home": "Zur Startseite"
+  },
+  "email": {
+    "resetSubject": "PartySnaps-Passwort zurücksetzen",
+    "resetBody": "Klicke auf den Link unten, um ein neues Passwort zu wählen. Der Link ist 2 Stunden gültig.",
+    "resetIgnore": "Du hast das nicht angefordert? Dann musst du nichts tun."
+  }
+}
