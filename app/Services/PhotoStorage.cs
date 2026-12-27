@@ -27,10 +27,7 @@ public class PhotoStorage
             ForcePathStyle = true,
             AuthenticationRegion = config["Storage:S3:Region"] ?? "nbg1",
         });
-        PublicUrlBase = $"{serviceUrl.TrimEnd('/')}/{bucket}/";
     }
-
-    public string PublicUrlBase { get; }
 
     public string KeyFor(Guid partyId, string fileName) => $"{prefix}/{partyId}/{fileName}";
 
@@ -43,23 +40,6 @@ public class PhotoStorage
             ContentType = contentType,
             AutoCloseStream = false,
         }, ct);
-
-    /// <summary>Sleutel en grootte van alle bestanden in onze map.</summary>
-    public async Task<Dictionary<string, long>> ListAsync()
-    {
-        var files = new Dictionary<string, long>();
-        var request = new ListObjectsV2Request { BucketName = bucket, Prefix = prefix + "/" };
-        ListObjectsV2Response response;
-        do
-        {
-            response = await client.ListObjectsV2Async(request);
-            foreach (var file in response.S3Objects) files[file.Key] = file.Size;
-            request.ContinuationToken = response.NextContinuationToken;
-        } while (response.IsTruncated);
-        return files;
-    }
-
-    public Task DeleteAsync(string key) => client.DeleteObjectAsync(bucket, key);
 
     public async Task<Stream> OpenAsync(string key, CancellationToken ct) =>
         (await client.GetObjectAsync(bucket, key, ct)).ResponseStream;
